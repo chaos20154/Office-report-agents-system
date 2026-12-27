@@ -1,7 +1,7 @@
 ============================================================
 用例编号: CHECK-02
 测试目的: 问题汇报：跳级标题/表格列数不一致/TODO
-执行时间: 2026-12-27 18:30:05
+执行时间: 2026-12-27 21:36:08
 执行命令: python "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\agents\checker\skills\md-lint\md_lint.py" "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\report-bad.md"
 Python 版本: Python 3.13.16
 预期退出码: 1    实际退出码: 1

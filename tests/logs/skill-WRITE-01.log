@@ -1,10 +1,10 @@
 ============================================================
 用例编号: WRITE-01
 测试目的: Markdown 导出 HTML（可打印为 PDF）
-执行时间: 2026-12-27 18:30:05
+执行时间: 2026-12-27 21:36:08
 执行命令: python "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\agents\writer\skills\md-to-pdf\md_export.py" "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\report-good.md"
 Python 版本: Python 3.13.16
 预期退出码: 0    实际退出码: 0
 测试结论: PASS
 ============================================================
-OK -> C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\report-good.html
+[export] HTML 已生成: C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\report-good.html（渲染引擎: markdown）

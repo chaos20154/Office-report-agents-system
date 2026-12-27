@@ -1,7 +1,7 @@
 ============================================================
 用例编号: CHECK-01
 测试目的: 合规汇报：标题层级/表格/TODO 全部通过
-执行时间: 2026-12-27 18:30:05
+执行时间: 2026-12-27 21:36:08
 执行命令: python "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\agents\checker\skills\md-lint\md_lint.py" "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\report-good.md"
 Python 版本: Python 3.13.16
 预期退出码: 0    实际退出码: 0

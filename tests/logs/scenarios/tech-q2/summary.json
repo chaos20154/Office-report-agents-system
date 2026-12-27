@@ -1,0 +1,136 @@
+{
+  "run_id": "exp4-real-tech-01",
+  "finished_at": "2026-12-27T21:32:48+08:00",
+  "mode": "real",
+  "spec": {
+    "raw_text": "生成2026年第二季度技术部工作汇报，包含项目进度、人员考勤、成果统计，格式为Markdown，导出为PDF",
+    "department": "技术部",
+    "period": "2026年第二季度",
+    "year": 2026,
+    "quarter": 2,
+    "domains": [
+      "projects",
+      "attendance",
+      "achievements"
+    ],
+    "output_format": "pdf",
+    "export_pdf": true,
+    "focus": "",
+    "scenario_hint": "tech-q2"
+  },
+  "verdict": "pass",
+  "revisions": 0,
+  "steps": [
+    {
+      "step": "manager_intake",
+      "msg_id": "M-001",
+      "from": "user",
+      "to": "manager",
+      "type": "USER_TASK",
+      "subject": "用户下达办公汇报任务",
+      "model": "deepseek-flash",
+      "duration_ms": 15540,
+      "reply_chars": 898
+    },
+    {
+      "step": "planner_outline",
+      "msg_id": "M-002",
+      "from": "manager",
+      "to": "planner",
+      "type": "TASK_ASSIGN",
+      "subject": "经理分派：按数据域出大纲",
+      "model": "deepseek-flash",
+      "duration_ms": 5744,
+      "reply_chars": 766
+    },
+    {
+      "step": "data_request",
+      "msg_id": "M-003",
+      "from": "planner",
+      "to": "data-agent",
+      "type": "DATA_REQUEST",
+      "subject": "规划师请求数据统计与校验",
+      "model": "deepseek-flash",
+      "duration_ms": 5086,
+      "reply_chars": 823
+    },
+    {
+      "step": "planner_final",
+      "msg_id": "M-004",
+      "from": "data-agent",
+      "to": "planner",
+      "type": "DATA_RESULT",
+      "subject": "数据回传：定稿大纲",
+      "model": "deepseek-flash",
+      "duration_ms": 4908,
+      "reply_chars": 969
+    },
+    {
+      "step": "writer_draft",
+      "msg_id": "M-005",
+      "from": "planner",
+      "to": "writer",
+      "type": "OUTLINE_HANDOFF",
+      "subject": "大纲与数据交接：撰写完整汇报",
+      "model": "deepseek-flash",
+      "duration_ms": 6158,
+      "reply_chars": 1598
+    },
+    {
+      "step": "checker_review",
+      "msg_id": "M-006",
+      "from": "writer",
+      "to": "checker",
+      "type": "DRAFT_HANDOFF",
+      "subject": "初稿提交审核（含机器检查结果）",
+      "model": "deepseek-flash",
+      "duration_ms": 4833,
+      "reply_chars": 626
+    },
+    {
+      "step": "manager_final",
+      "msg_id": "M-007",
+      "from": "checker",
+      "to": "manager",
+      "type": "REVIEW_RESULT",
+      "subject": "终审结论与成稿，请汇总交付",
+      "model": "deepseek-flash",
+      "duration_ms": 5840,
+      "reply_chars": 1837
+    }
+  ],
+  "tool_logs": [
+    {
+      "tool": "md_fix",
+      "argv": [
+        "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\agents\\checker\\skills\\md-lint\\md_fix.py",
+        "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\runs\\exp4-real-tech-01\\draft.md"
+      ],
+      "exit_code": 0,
+      "output": "已自动修正 0 处：\n输出: C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\runs\\exp4-real-tech-01\\draft.md"
+    },
+    {
+      "tool": "md_lint",
+      "argv": [
+        "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\agents\\checker\\skills\\md-lint\\md_lint.py",
+        "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\runs\\exp4-real-tech-01\\draft.md"
+      ],
+      "exit_code": 0,
+      "output": "格式检查通过：标题层级正常、表格闭合、无 TODO 残留"
+    },
+    {
+      "tool": "md_export",
+      "argv": [
+        "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\agents\\writer\\skills\\md-to-pdf\\md_export.py",
+        "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\outputs\\tech-q2\\技术部-2026年第二季度-工作汇报.md",
+        "--pdf"
+      ],
+      "exit_code": 0,
+      "output": "[export] HTML 已生成: C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\outputs\\tech-q2\\技术部-2026年第二季度-工作汇报.html（渲染引擎: markdown）\n[export] 调用浏览器打印 PDF: C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\n[export] PDF 已生成: C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\outputs\\tech-q2\\技术部-2026年第二季度-工作汇报.pdf（41 KB）"
+    }
+  ],
+  "report_md": "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\outputs\\tech-q2\\技术部-2026年第二季度-工作汇报.md",
+  "pdf": "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\outputs\\tech-q2\\技术部-2026年第二季度-工作汇报.pdf",
+  "audit_report": "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\runs\\exp4-real-tech-01\\checker-audit-report.md",
+  "final_report": "**协作过程**：本汇报共完成 7 次 Agent 交接，按 planner、data-agent、writer、checker 的顺序依次接力；Writer 修订 0 轮，终审结论 pass，无需再改。\n\n**最终交付说明**：这份汇报覆盖 2026 年第二季度项目进度、人员考勤和成果统计三个数据域；延期、跨季度环比、考勤异常、人均产出四类指标因数据不足，均如实标注为无法判定。2.2 节“计划完成日期”未在表中体现，已列入第六章数据需求清单。\n\n---\n\n# 技术部 2026 年第二季度工作汇报\n\n本季度技术部推进项目 5 项：已完成 2 项、进行中 2 项、未开始 1 项，平均完成度 58.0%；部门 5 人出勤合计 104.0 天，人均 20.8 天；加班 48.0 小时，请假 6.0 天；形成成果 4 项，分布均衡。延期、考勤异常、环比及人均产出四类指标因数据不足，无法判定。\n\n## 一、工作概述\n\n### 1.1 汇报范围与周期说明\n\n本汇报覆盖技术部 2026 年第二季度项目进度、人员考勤与成果统计三类数据，数据通过 mock-enterprise-api（HTTP）接口获取并完成校验。\n\n### 1.2 数据域概览\n\n| 数据域 | 记录数 |\n| --- | --- |\n| 项目 | 5 条 |\n| 考勤 | 5 条 |\n| 成果 | 4 条 |\n\n## 二、项目进度\n\n### 2.1 总体进展\n\n项目总数 5 项：已完成 2 项、进行中 2 项、未开始 1 项，平均完成度 58.0%。\n\n### 2.2 重点项目节点\n\n计划与实际完成日期详见以下说明。\n\n| 项目 | 状态 | 实际完成日期说明 |\n| --- | --- | --- |\n| OpenClaw多Agent实验 | 进行中 | 为空，与状态相符 |\n| 文献综述 | 进行中 | 为空，与状态相符 |\n| 期末论文 | 未开始 | 为空，与状态相符 |\n\n上述 3 个项目实际完成日期为空，后续是否补录需确认。\n\n### 2.3 进度偏差与延期\n\n现有数据无法判定，需补充延期判定所需数据。\n\n### 2.4 跨季度环比\n\n现有数据无法判定，需补充 2026 年第一季度项目进度数据。\n\n## 三、人员考勤\n\n### 3.1 出勤概况\n\n技术部共 5 人，出勤天数合计 104.0 天，人均 20.8 天。\n\n### 3.2 加班与请假\n\n加班时长合计 48.0 小时，请假天数合计 6.0 天。\n\n### 3.3 考勤异常\n\n现有数据无法判定，需补充旷工与应出勤天数数据。\n\n### 3.4 人均产出等效率指标\n\n现有数据无法判定，需补充工时与产出对应数据。\n\n## 四、成果统计\n\n### 4.1 成果总数与类型分布\n\n成果总数 4 项。\n\n| 类型 | 数量 |\n| --- | --- |\n| 技术成果 | 1 |\n| 流程优化 | 1 |\n| 文档成果 | 1 |\n| 管理改进 | 1 |\n\n### 4.2 人员分布\n\n| 人员 | 成果数 |\n| --- | --- |\n| 张三 | 1 |\n| 李四 | 1 |\n| 王五 | 1 |\n| 孙七 | 1 |\n\n### 4.3 结构与均衡性说明\n\n4 项成果覆盖 4 类、4 人，各类别与各人员均各 1 项，分布均衡。\n\n## 五、问题与下一步计划\n\n### 5.1 主要问题\n\nOpenClaw多Agent实验、文献综述、期末论文 3 个项目实际完成日期为空，需确认是否补录；考勤与成果数据未发现异常。\n\n### 5.2 第三季度重点与改进措施\n\n一是确认上述 3 个项目实际完成日期的补录安排；二是补齐延期判定、第一季度进度、考勤异常及工时产出所需数据，为下季度指标分析提供依据。\n\n## 六、数据需求清单（供 DataAgent 使用）\n\n- **项目进度**：延期判定所需字段（计划完成日期、实际完成日期、延期原因）；2026 年第一季度项目进度数据（用于环比）；上述 3 个项目实际完成日期补录确认。\n- **人员考勤**：旷工记录、应出勤天数、统计起止日期；工时与产出对应数据（用于人均产出）。\n- **成果统计**：4 项成果名称、完成时间、奖项或排名信息（如涉及展示）。\n- **撰写约束**：延期、考勤异常、环比、人均产出四类指标须标注“现有数据无法判定，需补充××数据”，不得估算。"
+}

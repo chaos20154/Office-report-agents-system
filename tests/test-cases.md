@@ -50,3 +50,23 @@
 | COLLAB-05 | 故障隔离与降级 | `real-collab-01` 复审 provider 超时 | 记录错误事件、保留现场、不丢失已有消息 | 超时错误与 76 次工具调用记录留存；后续加入重试与尾步降级 | ✅ 已复现并修复 | [../docs/debug-evidence/](../docs/debug-evidence/run01-checker-timeout-error.txt) |
 
 协作时序图：[`docs/sequence-diagram.md`](../docs/sequence-diagram.md)；通信协议：[`docs/communication-protocol.md`](../docs/communication-protocol.md)；调试报告：[`docs/debug-report.md`](../docs/debug-report.md)。
+
+## 五、实验四：完整系统用例
+
+数据层自测：`python tests/test-data-tools.py`（20 项断言，覆盖多格式读取、脏数据校验、统计口径、进程内 HTTP 接口与本地回退）。
+
+| 编号 | 用例 | 输入/场景 | 预期 | 实际结果 | 状态 | 日志/产物 |
+|---|---|---|---|---|---|---|
+| EXP4-01 | 多格式读取 | CSV / TXT(制表符) / DOCX 表格 | 均解析为表头+行记录 | 3 项通过（修复 docx 正则误匹配 `<w:tcW>` 的真实 bug） | ✅ | `tests/test-data-tools.py` |
+| EXP4-02 | 数据校验 | `dirty-projects.csv`：完成度 130、非法状态、重复主键、空负责人 | 检出 error（越界/重复）与 warning（缺失/枚举） | error≥2、warning≥2，全部命中 | ✅ | 同上 |
+| EXP4-03 | 统计口径 | 考勤 5 人；行政满意度 6 服务 | 加班合计 48、平均出勤 20.8；均分 4.38、评价 1382、投诉 35、门禁 4.7 第一 | 与手工核算一致 | ✅ | 同上 |
+| EXP4-04 | 本地 HTTP 数据接口 | 进程内 ThreadingHTTPServer + DataProvider | `/api/health`、`/api/projects` 正常；优先 HTTP，失败回退本地 | 4 项通过（含回退） | ✅ | `tools/mock_enterprise_api.py` |
+| EXP4-05 | 需求解析 | 技术部 Q2 长句 / 行政 Q1 满意度句 | 正确识别部门、周期、数据域、PDF、重点项与场景 | tech-q2、admin-q1 规格均正确 | ✅ | 各运行 `events.jsonl` 的 `REQUIREMENT_PARSED` |
+| EXP4-06 | 格式自动修正 | 含标题缺空行等问题的稿件 | md_fix 修正后 md_lint 通过 | mock 运行中修正 4 处并通过检查 | ✅ | `runs/exp4-mock-tech2/checker-audit-report.md` |
+| EXP4-07 | PDF 导出 | 技术部最终 Markdown | 生成 A4 PDF（表格渲染） | `技术部-2026年第二季度-工作汇报.pdf`（约 172 KB） | ✅ | [logs/scenarios/tech-q2/](logs/scenarios/tech-q2/) |
+| EXP4-08 | 场景一真实端到端 | `--scenario tech-q2`（DeepSeek flash，thinking=off） | 7 次交接、初审通过、数字与 CSV 一致、导出 PDF | verdict=pass，0 修订；项目 2/2/1、均完成度 58%、出勤 104/人均 20.8、加班 48、请假 6、成果 4；数据不足项如实标注 | ✅ | [logs/scenarios/tech-q2/collaboration-log.md](logs/scenarios/tech-q2/collaboration-log.md) |
+| EXP4-09 | 场景二真实端到端 | `--scenario admin-q1` | 满意度为重点章节，统计正确 | verdict=pass，0 修订；均分 4.38、评价 1382、投诉 35、投诉率 2.5%，门禁 4.7 最高，办公用品/食堂投诉集中分析正确 | ✅ | [logs/scenarios/admin-q1/collaboration-log.md](logs/scenarios/admin-q1/collaboration-log.md) |
+| EXP4-10 | 详细审核报告 | 两次真实运行 | 含机器修正、md_lint、Checker 语义审核 | 各生成 `checker-audit-report.md`，含逐条数据核对（如 104÷5=20.8、投诉合计 35） | ✅ | `tests/logs/scenarios/*/checker-audit-report.md` |
+| EXP4-11 | 异常处理与降级 | 代码路径：瞬时错误重试→备用模型 v4-pro→规则兜底 | 不中断、事件可审计 | `openclaw_runner` 重试与 `MODEL_FALLBACK`/`AGENT_DEGRADED` 事件已实现；正常余额下真实运行未触发，故障注入见实验三 COLLAB-05 | ✅（机制+历史复现） | `orchestrator/workflow.py`、`orchestrator/openclaw_runner.py` |
+| EXP4-12 | 离线全链路回归 | `--mock` 两场景 | 不调用模型跑通 7 步、工具与 PDF | tech/admin 均 pass，PDF 正常 | ✅ | `runs/exp4-mock-tech2/`、`runs/exp4-mock-admin/`（本地） |
+

@@ -28,3 +28,12 @@
 - 本角色的消息类型：
   - 接收 `OUTLINE_HANDOFF`（Planner 的定稿大纲 + 数据）、`REVIEW_RESULT`（Checker 的修改意见，修订轮）
   - 发出 `DRAFT_HANDOFF`（初稿/修订稿提交 Checker）
+
+## 实验四增强：完整报告与 Markdown/PDF 导出
+
+- 成稿必须是**完整汇报**（概述、各数据域分析、问题、下一步计划），不得只写其中一章；
+- 数据无法支撑的内容写“现有数据无法判定，需补充××数据”，严禁 `待补充 / TODO / XXX / 占位` 等占位符；
+- 导出能力（`skills/md-to-pdf/md_export.py`）：
+  - `python md_export.py report.md`：生成带样式的 HTML（安装 `markdown` 库后表格正常渲染，否则降级为 `<pre>` 文本）；
+  - `python md_export.py report.md --pdf`：调用本机 Edge/Chrome 无头模式（独立 `--user-data-dir`，避免与正在运行的浏览器冲突）打印 A4 PDF；
+- 编排器在终审通过后自动把最终 Markdown 与 PDF 写入 `outputs/<场景>/`。

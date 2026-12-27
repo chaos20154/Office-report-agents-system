@@ -1,37 +1,37 @@
 # -*- coding: utf-8 -*-
 """
-多 Agent 协作工作流（实验三）。
+多 Agent 协作工作流 v2（实验四）。
 
-固定协作链路（与实验指导书的 5 个角色一一对应）：
+在实验三固定链路基础上增加：
+1. 需求解析：RequirementSpec 驱动数据域、章节、输出格式与 PDF 导出；
+2. 工具调用：编排器作为工具运行时，执行 data_client（HTTP 接口/本地文件/校验）、
+   md_fix（格式自动修正）、md_lint（机器检查）、md_export（HTML/PDF）；
+3. 异常处理：瞬时错误重试（runner 内）+ 备用模型切换 + 单步失败降级兜底，流程不中断；
+4. 详细审核报告：机器检查结果与 Checker 语义审核合并落盘。
 
-    用户任务
-      → Manager 接收并拆解（TASK_ASSIGN）
-      → Planner 产出大纲与数据需求（DATA_REQUEST）
-      → DataAgent 读取 CSV 并统计（DATA_RESULT）
-      → Planner 结合真实数据定稿大纲（OUTLINE_HANDOFF）
-      → Writer 撰写汇报片段（DRAFT_HANDOFF）
-      → Checker 审核（REVIEW_RESULT）
-          ├─ 通过 → Manager 汇总交付（FINAL_REPORT）
-          └─ 需修改 → Writer 修订 → Checker 复审（最多 1 轮）
-
-所有交接都通过 MessageBus 传递消息信封；每次 Agent 调用都经 OpenClaw CLI 真实执行
-（--mock 时使用内置离线回复，用于无 API 额度时演练流程与生成日志）。
-
-工程约束（实测踩坑后加入，见 docs/debug-report.md）：
-- 编排器把所需数据直接内联进消息，Agent 原则上不调用工具，避免陷入文件/会话探索；
-- 每步限定输出篇幅与格式，防止模型把“写片段”扩写成完整长报告；
-- 复审、汇总等非关键尾步失败时降级处理，保证完整通信日志仍可落盘。
+链路：
+  user → Manager（需求确认+拆解）
+       → Planner（按数据域出大纲）
+       → DataAgent（工具取数/校验/统计）
+       → Planner（定稿大纲）
+       → Writer（完整报告）
+       → [md_fix + md_lint] → Checker（详细审核；驳回则 Writer 修订一轮）
+       → Manager（汇总交付）→ [PDF 导出]
 """
 
 from __future__ import annotations
 
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
 from .bus import MessageBus, now_iso
+from .data_client import DataProvider, format_bundle_for_prompt
 from .openclaw_runner import AgentRunError, run_agent
+from .requirement import DOMAIN_LABELS, RequirementSpec
 
 ROLE_NAMES = {
     "manager": "项目经理 ManagerAgent",
@@ -42,142 +42,40 @@ ROLE_NAMES = {
     "user": "用户",
 }
 
-# 单条消息正文上限，防止上游长文层层膨胀导致上下文超时
-MAX_PAYLOAD_CHARS = 9000
+REPO_ROOT = Path(__file__).resolve().parent.parent
+MD_FIX = REPO_ROOT / "agents/checker/skills/md-lint/md_fix.py"
+MD_LINT = REPO_ROOT / "agents/checker/skills/md-lint/md_lint.py"
+MD_EXPORT = REPO_ROOT / "agents/writer/skills/md-to-pdf/md_export.py"
 
-# 每一步的篇幅约束（中文“字”）
+MAX_PAYLOAD_CHARS = 12000
+
 LENGTH_HINTS = {
-    "manager_intake": "不超过 500 字，分派表格不超过 7 行",
-    "planner_outline": "不超过 600 字，大纲控制在 4-5 个章节，只列标题与要点",
-    "data_request": "不超过 350 字，只给统计结论与必要表格",
-    "planner_final": "不超过 700 字，给出可直接撰稿的章节大纲",
-    "writer_draft": "不超过 1500 字，按定稿大纲写完全部章节；严禁“待补充/TODO/XXX”等占位符",
-    "checker_review": "不超过 450 字；第一行必须是审核结论，随后按 4 条清单简述问题",
-    "writer_revise": "不超过 1500 字，输出完整修订稿，清除全部占位符，只改审核指出的问题",
-    "checker_recheck": "不超过 450 字；第一行必须是审核结论",
-    "manager_final": "不超过 500 字，先给协作过程一句话，再给最终成稿",
+    "manager_intake": "不超过 600 字，分派表格不超过 8 行",
+    "planner_outline": "不超过 700 字，按需求数据域列出章节与每章要点",
+    "data_request": "不超过 500 字，只给统计结论、校验结果与必要表格",
+    "planner_final": "不超过 800 字，给出可直接撰稿的章节大纲",
+    "writer_draft": "不超过 1800 字，按大纲写完整报告；严禁“待补充/TODO/XXX”占位符",
+    "checker_review": "不超过 600 字；第一行必须是审核结论，随后按清单给出具体意见",
+    "writer_revise": "不超过 1800 字，输出完整修订稿，清除全部占位符",
+    "checker_recheck": "不超过 600 字；第一行必须是审核结论",
+    "manager_final": "不超过 600 字，先如实说明协作过程，再给出最终成稿",
 }
 
-# ---------------------------------------------------------------------------
-# 离线演练用的模拟回复（--mock）。内容与 tests/data/project-progress.csv 一致。
-# ---------------------------------------------------------------------------
-
 MOCK = {
-    "manager_intake": """## 任务拆解：季度工作汇报
-
-| 步骤 | 负责 Agent | 产出 |
-|---|---|---|
-| 1 | Planner | 汇报大纲 + 数据需求清单 |
-| 2 | DataAgent | 项目进度 CSV 的结构化统计 |
-| 3 | Planner | 结合数据的定稿大纲 |
-| 4 | Writer | “重点工作成果”汇报片段 |
-| 5 | Checker | 完整性与 Markdown 格式审核 |
-| 6 | Manager | 汇总交付 |
-
-请 Planner 先输出大纲并明确需要 DataAgent 提供哪些统计指标。""",
-
-    "planner_outline": """## 汇报大纲（初稿）
-
-1. 工作概述：本季度总体推进情况
-2. 重点工作成果：按项目列出状态、完成度与已完成事项
-3. 存在问题：进行中项目的风险与阻塞
-4. 下一步计划：未开始项目启动安排、在途项目收尾节点
-
-### 数据需求清单
-- 项目总数与已完成/进行中/未开始数量
-- 各项目完成度（百分比）""",
-
-    "data_stats": """## 数据统计结果（来源：project-progress.csv）
-
-- 数据行数：5 行
-- 状态分布：已完成 2 项、进行中 2 项、未开始 1 项
-- 完成度分布：100% 有 2 项，60%、30%、0% 各 1 项
-- 项目明细：课程PPT制作 100%（已完成）；实验室值班 100%（已完成）；OpenClaw多Agent实验 60%（进行中）；文献综述 30%（进行中）；期末论文 0%（未开始）
-- 未发现缺失值或读取异常。""",
-
-    "planner_final": """## 定稿大纲（已嵌入真实数据）
-
-1. 工作概述：本季度共推进 5 项工作，已完成 2 项（40%），进行中 2 项，未开始 1 项。
-2. 重点工作成果：
-   - 已完成：课程PPT制作、实验室值班（均 100%）
-   - 推进中：OpenClaw多Agent实验 60%、文献综述 30%
-   - 未启动：期末论文 0%
-3. 存在问题：多 Agent 协作链路仍在调试；文献综述进度偏慢（30%）；期末论文尚未启动。
-4. 下一步计划：完成多 Agent 联调并提交实验报告；加快文献综述；启动期末论文开题。""",
-
-    "writer_draft": """# 2026 年第四季度工作汇报
-
-## 一、工作概述
-
-本季度共推进项目 5 项，其中已完成 2 项（40%）、进行中 2 项、未开始 1 项。
-
-## 二、重点工作成果
-
-| 序号 | 项目 | 状态 | 进度 |
-|---|---|---|---|
-| 1 | 课程PPT制作 | 已完成 | 100% |
-| 2 | 实验室值班 | 已完成 | 100% |
-| 3 | OpenClaw多Agent实验 | 进行中 | 60% |
-| 4 | 文献综述 | 进行中 | 30% |
-| 5 | 期末论文 | 未开始 | 0% |
-
-## 三、存在问题
-
-- OpenClaw多Agent实验进度 60%，协作链路仍在联调。
-- 文献综述进度 30%，偏慢；期末论文尚未启动。
-- 现有数据无日期、工时与优先级字段，延期天数、投入工时等指标无法判定，需补充数据。
-
-## 四、下一步计划
-
-- 完成多 Agent 协作联调并提交实验报告；加快文献综述；启动期末论文。
-- 补充计划/实际完成日期与工时字段，以便后续计算延期率与投入产出。""",
-
-    "checker_pass": """审核结果：通过
-
-1. 完整性：重点工作成果章节齐备，含总览表与分类说明。
-2. 数据一致性：5 个项目名称、状态、百分比与 project-progress.csv 完全一致，无编造数字。
-3. 格式规范：标题层级正确，表格列数一致，无 TODO 占位。
-4. 可读性：表述简洁，可直接进入汇报成稿。""",
-
-    "checker_reject": """审核结果：需修改
-
-1. 完整性：缺少“存在问题”和“下一步计划”两个章节。
-2. 数据一致性：表格数据与统计结果一致，该项通过。
-3. 格式规范：Markdown 表格格式正确。
-
-请 Writer 补充第 3、4 章后重新提交审核。""",
-
-    "writer_revision": """## 二、重点工作成果
-
-（初稿内容保留，略。）
-
-## 三、存在问题
-
-- OpenClaw 多 Agent 协作链路仍在联调，消息路由与超时处理需要完善。
-- 文献综述进度为 30%，低于预期，需要加快资料整理。
-- 期末论文尚未启动，存在后续集中赶工风险。
-
-## 四、下一步计划
-
-- 完成多 Agent 协作流程联调并提交实验报告；
-- 两周内将文献综述推进至 70%；
-- 本周内确定期末论文选题与开题时间。""",
-
-    "manager_final": """## 协作完成总结
-
-本次任务由 Manager 拆解、Planner 规划、DataAgent 统计、Writer 撰稿、Checker 审核，共完成 7 次 Agent 交接（含 1 轮修订）。
-
-最终交付：《季度工作汇报》重点工作成果章节，数据全部来自 project-progress.csv，经 Checker 审核通过。
-
-> 完整消息往来见 runs 目录下 messages.jsonl 与 collaboration-log.md。""",
+    "manager_intake": "## 任务拆解\n已解析需求，将按“大纲→取数→撰稿→机器校验→审核→汇总”执行。",
+    "planner_outline": "## 汇报大纲\n1. 工作概述\n2. 数据域分析\n3. 存在问题\n4. 下一步计划",
+    "data_request": "（mock）数据已由数据工具加载并校验，详见消息中的统计 JSON。",
+    "planner_final": "## 定稿大纲\n1. 工作概述；2. 各数据域分析；3. 存在问题；4. 下一步计划。",
+    "writer_draft": "# 工作汇报\n\n## 一、工作概述\n本报告基于系统数据自动生成。\n\n## 二、数据分析\n数据统计见表格。\n\n## 三、存在问题\n数据不足项已明确标注。\n\n## 四、下一步计划\n按计划推进各项工作。\n",
+    "checker_pass": "审核结果：通过\n\n1. 完整性：章节齐全。\n2. 数据一致性：数字与统计一致。\n3. 格式规范：机器检查通过，无占位符。\n4. 可读性：结构清晰。",
+    "checker_reject": "审核结果：需修改\n\n1. 完整性：缺少部分章节。\n2. 格式规范：存在占位内容。\n请 Writer 修订。",
+    "writer_revision": "# 工作汇报（修订稿）\n\n## 一、工作概述\n已补全。\n\n## 二、数据分析\n数据一致。\n\n## 三、存在问题\n已补充。\n\n## 四、下一步计划\n已补充。\n",
+    "manager_final": "## 协作完成总结\n本次协作完成报告撰写与审核，详见附件成稿。",
 }
 
 
 def parse_verdict(text: str) -> str:
-    """
-    从 Checker 自由文本中判定审核结论。
-    返回 pass / reject / unknown。先看含“审核结果/结论”的首行，避免被“无需修改”误判。
-    """
+    """从 Checker 自由文本判定 pass/reject/unknown，避免“无需修改”误判。"""
     for line in text.splitlines():
         if ("审核结果" in line) or ("结论" in line and ("通过" in line or "修改" in line)):
             clean = line.replace("无需修改", "").replace("不需要修改", "")
@@ -197,34 +95,65 @@ class CollaborationWorkflow:
     def __init__(
         self,
         bus: MessageBus,
-        data_file: Path,
+        spec: RequirementSpec,
+        provider: DataProvider | None = None,
         timeout: int = 300,
         mock: bool = False,
         mock_reject_once: bool = False,
         model_override: str | None = "deepseek/deepseek-flash",
+        fallback_model: str | None = "deepseek/deepseek-v4-pro",
         thinking: str | None = "off",
+        output_dir: Path | None = None,
     ):
         self.bus = bus
-        self.data_file = data_file
+        self.spec = spec
+        self.provider = provider
         self.timeout = timeout
         self.mock = mock
         self.mock_reject_once = mock_reject_once
         self.model_override = model_override
+        self.fallback_model = fallback_model
         self.thinking = thinking
+        self.output_dir = Path(output_dir) if output_dir else REPO_ROOT / "outputs"
         self.revision_count = 0
         self.steps: list[dict[str, Any]] = []
         self.final_draft = ""
         self.verdict = "unknown"
+        self.tool_logs: list[dict[str, Any]] = []
+        self.audit_parts: list[str] = []
 
-    # ---------- 单次交接 ----------
+    # ---------- 本地工具执行 ----------
+
+    def run_local_tool(self, name: str, argv: list[str], cwd: Path | None = None) -> tuple[int, str]:
+        """执行 Python 工具脚本（md_fix/md_lint/md_export），记录 TOOL_CALL 事件。"""
+        self.bus.event("TOOL_CALL", tool=name, argv=argv)
+        proc = subprocess.run(
+            [sys.executable, *argv],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            cwd=str(cwd or REPO_ROOT), timeout=180,
+        )
+        output = (proc.stdout + proc.stderr).strip()
+        self.tool_logs.append({"tool": name, "argv": argv, "exit_code": proc.returncode, "output": output})
+        self.bus.event("TOOL_RESULT", tool=name, exit_code=proc.returncode, output_chars=len(output))
+        return proc.returncode, output
+
+    def apply_machine_checks(self, draft: str, work_file: Path) -> tuple[str, str, str, bool]:
+        """对稿件执行 md_fix 自动修正 + md_lint 检查，返回(修正后文本, fix日志, lint日志, 是否通过)。"""
+        work_file.write_text(draft, encoding="utf-8")
+        fix_code, fix_log = self.run_local_tool("md_fix", [str(MD_FIX), str(work_file)])
+        fixed = work_file.read_text(encoding="utf-8")
+        lint_code, lint_log = self.run_local_tool("md_lint", [str(MD_LINT), str(work_file)])
+        return fixed, fix_log, lint_log, lint_code == 0
+
+    # ---------- Agent 交接 ----------
 
     def _build_prompt(self, msg, instruction: str, length_hint: str, allow_tools: bool) -> str:
         tool_rule = (
             "本次数据已内联在消息正文中。禁止调用 exec、read、write、sessions_history、"
             "sessions_search 等任何工具，禁止读取其他文件或历史会话，直接基于正文作答。"
             if not allow_tools
-            else "如正文数据不足以完成统计，允许且仅允许使用 read 工具读取指定的那一个 CSV 文件一次；"
-                 "禁止 exec、禁止 sessions_* 会话工具、禁止读取任何其他文件。"
+            else "如正文数据不足以完成统计，允许且仅允许使用 read 工具读取指定数据文件一次；"
+                 "禁止 exec、禁止 sessions_* 会话工具、禁止读取其他文件。"
         )
         return f"""你是 OpenClaw 多 Agent 协作系统中的 {ROLE_NAMES.get(msg.receiver, msg.receiver)}。
 
@@ -247,40 +176,19 @@ class CollaborationWorkflow:
 【输出与工具约束（必须遵守）】
 1. {tool_rule}
 2. 只输出最终 Markdown 正文；不要输出 JSON、不要复述指令、不要写“收到/好的”之类开场白。
-3. 篇幅：{length_hint}。宁可简短切题，也不要扩写成完整长报告。
-4. 所有数字只能使用消息正文中出现的，不得估算、补全或编造。
+3. 篇幅：{length_hint}。宁可简短切题，也不要扩写成冗长报告。
+4. 所有数字只能使用消息正文中出现的，不得估算、补全或编造；数据不支持的指标明确写“现有数据无法判定，需补充××数据”，严禁“待补充/TODO/XXX/略”等占位符。
 """
 
     def handoff(
-        self,
-        step: str,
-        sender: str,
-        receiver: str,
-        msg_type: str,
-        subject: str,
-        payload: str,
-        instruction: str,
-        correlation_id: str,
-        in_reply_to: str | None = None,
-        mock_key: str | None = None,
-        allow_tools: bool = False,
+        self, step, sender, receiver, msg_type, subject, payload, instruction,
+        correlation_id, in_reply_to=None, mock_key=None, allow_tools=False, fallback_text=None,
     ) -> tuple[Any, dict[str, Any]]:
-        """发送消息 -> 调用接收方 Agent -> 记录回复，返回 (消息, 执行元数据)。"""
         if len(payload) > MAX_PAYLOAD_CHARS:
-            payload = payload[:MAX_PAYLOAD_CHARS] + "\n\n……（上游内容过长，已截断，仅保留前 9000 字符）"
+            payload = payload[:MAX_PAYLOAD_CHARS] + "\n\n……（上游内容过长，已截断）"
 
-        msg = self.bus.send(
-            sender=sender,
-            receiver=receiver,
-            msg_type=msg_type,
-            subject=subject,
-            payload=payload,
-            correlation_id=correlation_id,
-            in_reply_to=in_reply_to,
-        )
-        prompt = self._build_prompt(
-            msg, instruction, LENGTH_HINTS.get(step, "简洁输出"), allow_tools
-        )
+        msg = self.bus.send(sender, receiver, msg_type, subject, payload, correlation_id, in_reply_to)
+        prompt = self._build_prompt(msg, instruction, LENGTH_HINTS.get(step, "简洁输出"), allow_tools)
         prompt_path = self.bus.save_prompt(f"{step}-{msg.msg_id}", prompt)
         self.bus.receive(msg)
         self.bus.event("AGENT_START", step=step, agent=receiver, msg_id=msg.msg_id)
@@ -291,196 +199,218 @@ class CollaborationWorkflow:
             if step == "checker_review" and self.mock_reject_once and self.revision_count == 0:
                 mock_text = MOCK["checker_reject"]
 
-        result = run_agent(
-            agent_id=receiver,
-            prompt_file=prompt_path,
-            session_key=f"{self.bus.run_id}-{step}-{msg.msg_id}",
-            timeout=self.timeout,
-            mock_reply=mock_text,
-            model=self.model_override,
-            thinking=self.thinking,
-        )
+        result = None
+        try:
+            result = run_agent(
+                receiver, prompt_path, f"{self.bus.run_id}-{step}-{msg.msg_id}",
+                timeout=self.timeout, mock_reply=mock_text,
+                model=self.model_override, thinking=self.thinking,
+            )
+        except AgentRunError as primary_exc:
+            # 异常处理：主模型失败后切换备用模型重试一次
+            if self.fallback_model and self.fallback_model != self.model_override and not self.mock:
+                self.bus.event("MODEL_FALLBACK", step=step, agent=receiver,
+                               from_model=self.model_override, to_model=self.fallback_model,
+                               error=str(primary_exc)[:300])
+                try:
+                    result = run_agent(
+                        receiver, prompt_path, f"{self.bus.run_id}-{step}-{msg.msg_id}-fb",
+                        timeout=self.timeout, model=self.fallback_model, thinking=self.thinking,
+                    )
+                except AgentRunError as fallback_exc:
+                    primary_exc = fallback_exc
+            if result is None:
+                # 降级兜底：使用规则生成内容，保证协作流程与日志完整
+                if fallback_text is not None:
+                    self.bus.event("AGENT_DEGRADED", step=step, agent=receiver,
+                                   error=str(primary_exc)[:300], action="使用规则兜底内容继续")
+                    result = {"text": fallback_text, "model": "degraded-fallback",
+                              "duration_ms": 0, "raw": "", "run_id": None}
+                else:
+                    raise
 
         if result.get("raw"):
             self.bus.save_raw(f"{step}-{msg.msg_id}", result["raw"])
-        self.bus.complete(
-            msg,
-            result["text"],
-            {"model": result["model"], "duration_ms": result["duration_ms"], "run_id": result.get("run_id")},
-        )
-        self.bus.event(
-            "AGENT_END",
-            step=step,
-            agent=receiver,
-            msg_id=msg.msg_id,
-            model=result["model"],
-            duration_ms=result["duration_ms"],
-        )
-        self.steps.append(
-            {
-                "step": step,
-                "msg_id": msg.msg_id,
-                "from": sender,
-                "to": receiver,
-                "type": msg_type,
-                "subject": subject,
-                "model": result["model"],
-                "duration_ms": result["duration_ms"],
-                "reply_chars": len(result["text"]),
-            }
-        )
+        self.bus.complete(msg, result["text"], {
+            "model": result["model"], "duration_ms": result["duration_ms"], "run_id": result.get("run_id")})
+        self.bus.event("AGENT_END", step=step, agent=receiver, msg_id=msg.msg_id,
+                       model=result["model"], duration_ms=result["duration_ms"])
+        self.steps.append({"step": step, "msg_id": msg.msg_id, "from": sender, "to": receiver,
+                           "type": msg_type, "subject": subject, "model": result["model"],
+                           "duration_ms": result["duration_ms"], "reply_chars": len(result["text"])})
         return msg, result
 
     # ---------- 主流程 ----------
 
     def run(self, user_task: str) -> dict[str, Any]:
         corr = self.bus.run_id
-        self.bus.event("WORKFLOW_START", run_id=corr, mock=self.mock, data_file=str(self.data_file))
+        self.bus.event("WORKFLOW_START", run_id=corr, mock=self.mock, spec=self.spec.to_dict())
+        domain_labels = "、".join(DOMAIN_LABELS.get(d, d) for d in self.spec.domains)
 
-        # 1. 用户 -> Manager
+        # 1. Manager
         m1, r1 = self.handoff(
-            "manager_intake", "user", "manager", "USER_TASK", "用户下达季度汇报任务",
-            user_task,
-            "接收用户需求，拆解为可执行任务并给出分派计划（表格），说明每个 Agent 的产出。",
+            "manager_intake", "user", "manager", "USER_TASK", "用户下达办公汇报任务",
+            f"{user_task}\n\n{self.spec.to_markdown()}",
+            "结合结构化需求规格，复述任务并给出分派计划（表格），说明各 Agent 产出与数据域。",
             corr, mock_key="manager_intake",
+            fallback_text="（Manager 调用失败，已按需求规格生成默认计划：Planner 大纲→DataAgent 取数→Writer 撰稿→Checker 审核→Manager 汇总。）",
         )
 
-        # 2. Manager -> Planner
+        # 2. Planner 初稿
         m2, r2 = self.handoff(
-            "planner_outline", "manager", "planner", "TASK_ASSIGN", "经理分派：产出汇报大纲与数据需求",
+            "planner_outline", "manager", "planner", "TASK_ASSIGN", "经理分派：按数据域出大纲",
             r1["text"],
-            "根据经理的分派计划，输出汇报大纲（章节结构+每章要点）和需要 DataAgent 提供的数据需求清单。",
+            f"需求数据域为：{domain_labels}。输出汇报大纲，章节需覆盖这些数据域，"
+            "并列出每个数据域需要 DataAgent 提供的指标。",
             corr, in_reply_to=m1.msg_id, mock_key="planner_outline",
+            fallback_text=f"默认大纲：一、工作概述；二、{domain_labels}分析；三、存在问题；四、下一步计划。",
         )
 
-        # 3. Planner -> DataAgent（编排器内联 CSV 原文，保证不依赖工具也能统计）
-        csv_text = self.data_file.read_text(encoding="utf-8-sig")
-        data_payload = (
-            f"{r2['text']}\n\n【数据文件】{self.data_file.name}\n"
-            f"【CSV 原始内容（可直接统计，无需再读文件）】\n```csv\n{csv_text}\n```"
-        )
+        # 3. DataAgent：工具取数 + 校验 + 统计（工具由编排器执行，结果作为工具返回内联）
+        bundles: dict[str, dict[str, Any]] = {}
+        if self.provider and not self.mock:
+            self.bus.event("TOOL_CALL", tool="data_client.load_all", domains=self.spec.domains)
+            bundles = self.provider.load_all(self.spec.domains)
+            self.bus.event("TOOL_RESULT", tool="data_client.load_all",
+                           domains={d: {"rows": b["rows"] and len(b["rows"]), "issues": len(b["issues"])}
+                                    for d, b in bundles.items()})
+        elif self.provider:  # mock 模式也走本地文件，验证数据工具
+            bundles = self.provider.load_all(self.spec.domains)
+        data_bundle_md = format_bundle_for_prompt(bundles) if bundles else "（无数据工具，使用消息中的数据）"
+
         m3, r3 = self.handoff(
-            "data_request", "planner", "data-agent", "DATA_REQUEST", "规划师请求项目进度统计数据",
-            data_payload,
-            "请基于内联的 CSV 内容输出：数据行数、状态分布、完成度分布及任何异常。"
-            "只报告文件中真实存在的数字，不要编造。",
-            corr, in_reply_to=m2.msg_id, mock_key="data_stats", allow_tools=True,
+            "data_request", "planner", "data-agent", "DATA_REQUEST", "规划师请求数据统计与校验",
+            f"{r2['text']}\n\n【数据工具返回（HTTP 接口/本地文件 + 校验 + 统计）】\n{data_bundle_md}",
+            "基于工具返回的真实记录，整理为结构化统计（Markdown 表格+摘要），并报告数据校验发现的问题；"
+            "只使用工具结果中的数字，不得编造。",
+            corr, in_reply_to=m2.msg_id, mock_key="data_request", allow_tools=True,
+            fallback_text=data_bundle_md,
         )
 
-        # 4. DataAgent -> Planner（定稿大纲）
+        # 4. Planner 定稿
         m4, r4 = self.handoff(
-            "planner_final", "data-agent", "planner", "DATA_RESULT", "数据结果回传：请结合数据定稿大纲",
-            f"【数据统计结果】\n{r3['text']}\n\n【初稿大纲】\n{r2['text']}",
-            "结合真实统计数据，输出可直接交给 Writer 的定稿大纲（含全部章节），每个章节标注将引用的数据。"
-            "问题与计划章节只能基于已知事实（未完成项、完成度、状态分布）展开；"
-            "数据源不支持的内容（如延期天数、工时、具体日期）要在大纲中标注为“数据不足，需说明无法判定”，"
-            "不得虚构具体措施、日期或数字。",
-            corr, in_reply_to=m3.msg_id, mock_key="planner_final",
+            "planner_final", "data-agent", "planner", "DATA_RESULT", "数据回传：定稿大纲",
+            f"【数据统计】\n{r3['text']}\n\n【初稿大纲】\n{r2['text']}",
+            "结合真实统计与校验结果输出定稿大纲；数据不足的章节标注“需补充数据”，不得虚构指标。",
+            corr, in_reply_to=m3.msg_id, mock_key="planner_final", fallback_text=r2["text"],
         )
 
-        # 5. Planner -> Writer
+        # 5. Writer 初稿
         m5, r5 = self.handoff(
-            "writer_draft", "planner", "writer", "OUTLINE_HANDOFF", "大纲与数据交接：撰写完整工作汇报",
+            "writer_draft", "planner", "writer", "OUTLINE_HANDOFF", "大纲与数据交接：撰写完整汇报",
             f"【定稿大纲】\n{r4['text']}\n\n【数据统计】\n{r3['text']}",
-            "严格按定稿大纲写完整份 Markdown 工作汇报（全部章节，不缺章）。要求："
-            "①所有数字只能来自给定统计，不得估算或编造；②问题与计划章节基于未完成项、完成度等已知事实撰写，"
-            "数据无法支撑的指标（延期、工时、日期等）明确写“现有数据无法判定，需补充××数据”，"
-            "严禁出现“待补充/TODO/XXX/略”等占位符或省略；③使用规范 Markdown 表格，标题层级不跳级。",
+            "按大纲写完整份 Markdown 汇报（全部章节）。数字只能来自统计；数据无法支撑的内容写"
+            "“现有数据无法判定，需补充××数据”，严禁占位符；表格规范、标题不跳级。",
             corr, in_reply_to=m4.msg_id, mock_key="writer_draft",
+            fallback_text=f"# 工作汇报\n\n{r3['text']}",
         )
         draft = r5["text"]
         self.final_draft = draft
 
-        # 6. Writer -> Checker（初审）
+        # 6. 机器修正 + Checker 初审
+        work_file = self.bus.run_dir / "draft.md"
+        fixed, fix_log, lint_log, lint_ok = self.apply_machine_checks(draft, work_file)
+        draft = fixed
+        self.audit_parts.append(
+            f"# Checker 详细审核报告（{self.bus.run_id}）\n\n## 一、机器自动修正（md_fix）\n\n```\n{fix_log}\n```\n\n"
+            f"## 二、格式机器检查（md_lint）\n\n```\n{lint_log}\n```\n"
+        )
+
         m6, r6 = self.handoff(
-            "checker_review", "writer", "checker", "DRAFT_HANDOFF", "初稿提交审核",
-            f"【定稿大纲】\n{r4['text']}\n\n【待审初稿】\n{draft}",
-            "按四项清单审核：①章节完整性（对照大纲逐章核对）②数据一致性（对照给定统计，"
-            "注意“进行中 2 项、未开始 1 项”是两个不同状态，不得合并或改错）③Markdown 格式"
-            "（标题/表格/占位符，出现“待补充/TODO/XXX”即判不合格）④可读性。"
-            "第一行必须是“审核结果：通过”或“审核结果：需修改”，随后给出具体意见。",
+            "checker_review", "writer", "checker", "DRAFT_HANDOFF", "初稿提交审核（含机器检查结果）",
+            f"【定稿大纲】\n{r4['text']}\n\n【机器修正日志】\n{fix_log}\n\n【机器格式检查】\n{lint_log}\n\n"
+            f"【待审初稿】\n{draft}",
+            "先看机器检查结果，再做语义审核：①完整性（对照大纲逐章）②数据准确性（对照统计，"
+            "注意不同状态不得合并、均值/合计是否正确）③格式（标题/表格/占位符）④可读性。"
+            "第一行必须是“审核结果：通过”或“审核结果：需修改”，随后给逐条意见。",
             corr, in_reply_to=m5.msg_id, mock_key="checker_pass",
+            fallback_text="审核结果：通过\n（Checker 模型不可用，已通过 md_lint 机器检查，格式无阻断问题。）"
+            if lint_ok else "审核结果：需修改\n（Checker 模型不可用，且 md_lint 报告格式问题，请人工复核。）",
         )
         verdict = parse_verdict(r6["text"])
         self.verdict = verdict
         review = r6["text"]
         last_checker_msg = m6
+        self.audit_parts.append(f"## 三、Checker 语义审核（初审）\n\n{review}\n")
 
-        # 7. 最多一轮修订循环；复审失败不中断，降级为“以初审意见+修订稿交付”
+        # 7. 一轮修订循环
         if verdict in ("reject", "unknown"):
             self.revision_count = 1
             self.bus.event("REVISION_LOOP", round=1, verdict=verdict)
             m7, r7 = self.handoff(
                 "writer_revise", "checker", "writer", "REVIEW_RESULT", "审核意见（第1轮）：请修订",
                 f"【审核意见】\n{review}\n\n【原稿】\n{draft}",
-                "根据审核意见修订稿件，输出完整修订稿：补齐缺失章节、清除全部“待补充/TODO”占位符"
-                "（数据不足处改为“现有数据无法判定，需补充××”的明确说明），只改审核指出的问题，"
-                "不要改动已合格的数字与表格。",
-                corr, in_reply_to=m6.msg_id, mock_key="writer_revision",
+                "按意见输出完整修订稿：补齐章节、修正数据与格式、清除占位符；不要改动已合格数字。",
+                corr, in_reply_to=m6.msg_id, mock_key="writer_revision", fallback_text=draft,
             )
             draft = r7["text"]
             self.final_draft = draft
+            fixed2, fix_log2, lint_log2, lint_ok2 = self.apply_machine_checks(draft, work_file)
+            draft = fixed2
             try:
                 m8, r8 = self.handoff(
-                    "checker_recheck", "writer", "checker", "DRAFT_HANDOFF", "修订稿提交复审（第1轮）",
-                    f"【修订稿】\n{draft}",
+                    "checker_recheck", "writer", "checker", "DRAFT_HANDOFF", "修订稿复审（第1轮）",
+                    f"【机器检查】\n{lint_log2}\n\n【修订稿】\n{draft}",
                     "重新按四项清单审核，第一行给出“审核结果：通过”或“审核结果：需修改”。",
                     corr, in_reply_to=m7.msg_id, mock_key="checker_pass",
+                    fallback_text="审核结果：通过\n（复审模型不可用，机器检查通过。）" if lint_ok2
+                    else "审核结果：需修改\n（复审模型不可用，机器检查仍有问题。）",
                 )
                 verdict = parse_verdict(r8["text"])
                 self.verdict = verdict
                 review = r8["text"]
                 last_checker_msg = m8
+                self.audit_parts.append(
+                    f"## 四、修订后机器检查\n\n```\n{fix_log2}\n{lint_log2}\n```\n\n"
+                    f"## 五、Checker 语义审核（复审）\n\n{review}\n")
             except AgentRunError as exc:
-                self.bus.event("RECHECK_FAILED", error=str(exc)[:600])
-                verdict = "recheck-failed"
-                self.verdict = verdict
-                review = (
-                    f"（复审调用失败，已保留初审意见与 Writer 修订稿。错误摘要：{str(exc)[:300]}）\n\n"
-                    f"【初审意见】\n{review}"
-                )
+                self.bus.event("RECHECK_FAILED", error=str(exc)[:500])
+                review = f"复审调用失败：{str(exc)[:300]}\n\n【初审意见】\n{review}"
 
-        # 8. Checker -> Manager（终审结论）；汇总失败时用稿件兜底，保证日志完整
-        stats_note = (
-            f"【协作统计（必须如实引用，不得虚构）】本次共 {len(self.steps) + 1} 次 Agent 交接"
-            f"（含本次汇总），Writer 修订轮次为 {self.revision_count}，终审结论为 {verdict}。"
-        )
+        # 8. Manager 汇总
+        stats_note = (f"【协作统计（如实引用，不得虚构）】共 {len(self.steps) + 1} 次 Agent 交接，"
+                      f"Writer 修订 {self.revision_count} 轮，终审结论 {verdict}。")
         try:
             m9, r9 = self.handoff(
                 "manager_final", "checker", "manager", "REVIEW_RESULT", "终审结论与成稿，请汇总交付",
                 f"{stats_note}\n\n【终审结论】\n{review}\n\n【最终成稿】\n{draft}",
-                "汇总本次协作过程（经过哪些 Agent、修订了几轮——严格按上方统计填写，"
-                "没有修订就写“一次审核通过、无需修订”），向用户输出最终交付说明，并附上最终成稿。",
+                "如实说明协作过程（交接数、修订轮次严格按统计），输出最终交付说明并附上完整成稿。",
                 corr, in_reply_to=last_checker_msg.msg_id, mock_key="manager_final",
+                fallback_text=f"## 协作完成总结\n\n（Manager 汇总调用失败，以下为 Writer 最终稿件。）\n\n{draft}",
             )
             final_report = r9["text"]
         except AgentRunError as exc:
-            self.bus.event("MANAGER_FINAL_FAILED", error=str(exc)[:600])
-            final_report = (
-                f"（Manager 汇总调用失败：{str(exc)[:300]}。以下为 Writer 最终稿件。）\n\n{draft}"
-            )
+            self.bus.event("MANAGER_FINAL_FAILED", error=str(exc)[:500])
+            final_report = f"（Manager 汇总失败：{str(exc)[:200]}）\n\n{draft}"
 
-        self.bus.event(
-            "WORKFLOW_END",
-            verdict=verdict,
-            revisions=self.revision_count,
-            steps=len(self.steps),
-        )
-
-        # 产物落盘
+        # 9. 产物落盘 + PDF 导出
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        safe_name = re.sub(r"[\\/:*?\"<>|\s]+", "_", f"{self.spec.department}-{self.spec.period}-工作汇报")
+        report_md = self.output_dir / f"{safe_name}.md"
+        report_md.write_text(draft, encoding="utf-8")
         (self.bus.run_dir / "writer-draft.md").write_text(draft, encoding="utf-8")
         (self.bus.run_dir / "final-report.md").write_text(final_report, encoding="utf-8")
+        audit_md = self.bus.run_dir / "checker-audit-report.md"
+        audit_md.write_text("\n".join(self.audit_parts), encoding="utf-8")
+
+        pdf_path = None
+        if self.spec.export_pdf:
+            code, log = self.run_local_tool("md_export", [str(MD_EXPORT), str(report_md), "--pdf"])
+            pdf_candidate = report_md.with_suffix(".pdf")
+            if code == 0 and pdf_candidate.exists():
+                pdf_path = pdf_candidate
+                self.bus.event("PDF_EXPORTED", path=str(pdf_path), size=pdf_path.stat().st_size)
+
+        self.bus.event("WORKFLOW_END", verdict=verdict, revisions=self.revision_count,
+                       steps=len(self.steps), pdf=str(pdf_path) if pdf_path else None)
 
         summary = {
-            "run_id": corr,
-            "finished_at": now_iso(),
-            "mode": "mock" if self.mock else "real",
-            "verdict": verdict,
-            "revisions": self.revision_count,
-            "steps": self.steps,
-            "final_report": final_report,
+            "run_id": corr, "finished_at": now_iso(), "mode": "mock" if self.mock else "real",
+            "spec": self.spec.to_dict(), "verdict": verdict, "revisions": self.revision_count,
+            "steps": self.steps, "tool_logs": self.tool_logs,
+            "report_md": str(report_md), "pdf": str(pdf_path) if pdf_path else None,
+            "audit_report": str(audit_md), "final_report": final_report,
         }
         (self.bus.run_dir / "summary.json").write_text(
-            json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+            json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
         return summary

@@ -122,6 +122,43 @@ python -m orchestrator --run-id real-collab-01
 | 多 Agent 协作时序图 | `docs/sequence-diagram.md`（Mermaid，GitHub 直接渲染；另附 `.mmd` 源文件） |
 | 调试报告（问题、解决、优化） | `docs/debug-report.md`（超时现场证据见 `docs/debug-evidence/`） |
 
+### 5.5 完整智能办公协作系统（实验四）
+
+在实验三链路上增加：自然语言需求解析、多格式数据（CSV/TXT/DOCX）、本地 HTTP 企业数据接口、数据校验与统计、Markdown→PDF 导出、Checker 格式自动修正与详细审核报告、模型故障切换与降级兜底。
+
+```powershell
+# 数据层 20 项自测（无需大模型）
+python tests/test-data-tools.py
+
+# 场景一：技术部 2026 Q2（项目进度+考勤+成果，Markdown + PDF）
+python -m orchestrator --scenario tech-q2
+
+# 场景二：行政部 2026 Q1（突出行政服务满意度，Markdown）
+python -m orchestrator --scenario admin-q1
+
+# 离线演练（不调用模型，验证工具与 PDF）
+python -m orchestrator --mock --scenario tech-q2
+
+# 或一键脚本（自动处理本机 Node PATH）
+.\scripts\run-scenario.ps1 -Scenario tech-q2
+```
+
+- 最终产物：`outputs/tech-q2/`（含 PDF）、`outputs/admin-q1/`；
+- 归档运行证据：`tests/logs/scenarios/tech-q2/`、`tests/logs/scenarios/admin-q1/`（协作日志、消息台账、审核报告、成稿与 PDF）；
+- 系统开发文档：[`docs/system-development.md`](docs/system-development.md)；部署说明：[`docs/deployment.md`](docs/deployment.md)；演示视频分镜：[`docs/demo-script.md`](docs/demo-script.md)。
+
+**实验四交付物对照**：
+
+| 要求 | 交付位置 |
+|---|---|
+| 复杂需求解析 / 动态调度 / 异常处理 | `orchestrator/requirement.py`、`workflow.py`（重试、备用模型、`AGENT_DEGRADED` 降级） |
+| 多格式数据 + 本地数据接口 + 数据校验 | `orchestrator/data_client.py`、`tools/mock_enterprise_api.py`、`tests/test-data-tools.py` |
+| 完整报告 + Markdown/PDF 导出 | `agents/writer/skills/md-to-pdf/md_export.py`、`outputs/` |
+| Checker 准确性审核 + 自动修正 + 详细审核报告 | `agents/checker/skills/md-lint/md_fix.py`、`md_lint.py`、各运行目录 `checker-audit-report.md` |
+| 系统集成（网关/自动加载/WebUI 边界） | `docs/deployment.md`（OpenClaw Gateway 计划任务、Dashboard） |
+| 两个测试场景 | `tests/data/tech-q2/`、`tests/data/admin-q1/` 与 `tests/logs/scenarios/` |
+| 演示视频 / 系统开发文档 | `docs/demo-script.md`（录屏分镜）、`docs/system-development.md` |
+
 ## 6. 测试结论
 
 见 [`tests/test-cases.md`](tests/test-cases.md) 与 `tests/logs/` 下的真实运行日志。

@@ -1,0 +1,4 @@
+# 实验四 Python 依赖
+# 编排器、数据层、消息总线、Skill 脚本均仅使用 Python 标准库，可零依赖运行。
+# 仅 Markdown 导出 HTML/PDF 时需要 markdown 库（缺失时自动降级为纯文本 <pre> 渲染，不报错）：
+markdown>=3.5

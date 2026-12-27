@@ -1,96 +1,170 @@
 # -*- coding: utf-8 -*-
 """
-实验三入口：运行多 Agent 协作流程。
+实验三/四入口：运行多 Agent 协作流程。
 
-用法（在仓库根目录）：
-    # 1) 离线演练：不调用模型，用内置回复验证通信链路与日志生成
+用法（仓库根目录）：
+    # 离线演练（不调用模型，验证链路与工具）
     python -m orchestrator --mock
 
-    # 2) 真实运行：调用本机 OpenClaw 的 5 个 Agent（需要 DeepSeek 余额）
-    python -m orchestrator
+    # 实验四测试场景 1：技术部 Q2（进度+考勤+成果，导出 PDF）
+    python -m orchestrator --scenario tech-q2
 
-    # 3) 演练“审核驳回 -> Writer 修订 -> 复审通过”的循环
-    python -m orchestrator --mock --mock-reject-once
+    # 实验四测试场景 2：行政部 Q1（满意度）
+    python -m orchestrator --scenario admin-q1
 
-输出：runs/<run-id>/ 下的 messages.jsonl、events.jsonl、inbox/、outbox/、
-      collaboration-log.md / .csv、summary.json、final-report.md
+    # 自定义需求（自动解析部门/周期/数据域/PDF）
+    python -m orchestrator --task "生成2026年第二季度技术部工作汇报，包含项目进度、人员考勤、成果统计，格式为Markdown，导出为PDF"
+
+    # 不启动本地 HTTP 数据接口（直接读文件）
+    python -m orchestrator --scenario tech-q2 --no-api
 """
 
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
+import time
+import urllib.request
 from pathlib import Path
 
 from .bus import MessageBus, now_iso
+from .data_client import DataProvider
 from .report import write_reports
+from .requirement import parse_requirement
 from .workflow import CollaborationWorkflow
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DATA_FILE = REPO_ROOT / "tests" / "data" / "project-progress.csv"
-DEFAULT_TASK = (
-    "请基于 tests/data/project-progress.csv 生成本季度工作汇报，"
-    "按“任务拆解 → 大纲 → 数据统计 → 撰稿 → 审核 → 汇总”的协作流程完成。"
-)
+DATA_ROOT = REPO_ROOT / "tests" / "data"
+DEFAULT_OUTPUT = REPO_ROOT / "outputs"
+
+SCENARIO_TASKS = {
+    "tech-q2": (
+        "生成2026年第二季度技术部工作汇报，包含项目进度、人员考勤、成果统计，"
+        "格式为Markdown，导出为PDF"
+    ),
+    "admin-q1": (
+        "生成2026年第一季度行政部工作汇报，重点突出行政服务满意度，格式为Markdown"
+    ),
+}
+
+
+def wait_api_health(base_url: str, timeout: float = 10.0) -> bool:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            with urllib.request.urlopen(f"{base_url}/api/health", timeout=2) as resp:
+                if resp.status == 200:
+                    return True
+        except OSError:
+            time.sleep(0.5)
+    return False
+
+
+def start_mock_api(data_dir: Path, port: int) -> subprocess.Popen | None:
+    script = REPO_ROOT / "tools" / "mock_enterprise_api.py"
+    proc = subprocess.Popen(
+        [sys.executable, str(script), "--data-dir", str(data_dir), "--port", str(port)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=str(REPO_ROOT),
+    )
+    base_url = f"http://127.0.0.1:{port}"
+    if wait_api_health(base_url):
+        print(f"[system] 模拟企业数据接口已启动：{base_url}（数据目录 {data_dir.name}）")
+        return proc
+    proc.terminate()
+    print("[system] 模拟数据接口启动失败，将回退为直接读取本地文件。")
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OpenClaw 多 Agent 协作编排器（实验三）")
-    parser.add_argument("--task", default=DEFAULT_TASK, help="用户任务描述")
-    parser.add_argument("--data-file", default=str(DEFAULT_DATA_FILE), help="DataAgent 读取的 CSV")
+    parser = argparse.ArgumentParser(description="OpenClaw 多 Agent 协作编排器（实验三/四）")
+    parser.add_argument("--task", default=None, help="用户任务描述（默认按场景生成）")
+    parser.add_argument("--scenario", choices=list(SCENARIO_TASKS.keys()), default=None,
+                        help="内置测试场景：tech-q2 / admin-q1")
+    parser.add_argument("--data-dir", default=None, help="数据目录（默认 tests/data/<scenario>）")
     parser.add_argument("--output-root", default=str(REPO_ROOT / "runs"), help="运行产物根目录")
-    parser.add_argument("--run-id", default=None, help="自定义运行编号（默认按时间生成）")
-    parser.add_argument("--timeout", type=int, default=300, help="单个 Agent 调用超时秒数")
-    parser.add_argument(
-        "--model-override",
-        default="deepseek/deepseek-flash",
-        help="覆盖所有 Agent 的模型（默认 flash，速度快；传空字符串则使用各 Agent 配置）",
-    )
-    parser.add_argument(
-        "--thinking",
-        default="off",
-        help="思考等级（默认 off；可选 off/minimal/low/medium/high 等）",
-    )
-    parser.add_argument("--mock", action="store_true", help="离线模拟模式，不调用真实模型")
-    parser.add_argument("--mock-reject-once", action="store_true", help="模拟 Checker 首轮驳回一次")
+    parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT), help="最终报告/PDF 输出目录")
+    parser.add_argument("--run-id", default=None)
+    parser.add_argument("--timeout", type=int, default=300)
+    parser.add_argument("--api-port", type=int, default=8765)
+    parser.add_argument("--no-api", action="store_true", help="不启动 HTTP 数据接口，直接读文件")
+    parser.add_argument("--model-override", default="deepseek/deepseek-flash")
+    parser.add_argument("--fallback-model", default="deepseek/deepseek-v4-pro")
+    parser.add_argument("--thinking", default="off")
+    parser.add_argument("--mock", action="store_true")
+    parser.add_argument("--mock-reject-once", action="store_true")
     args = parser.parse_args(argv)
+
+    scenario = args.scenario
+    task = args.task or (SCENARIO_TASKS[scenario] if scenario else SCENARIO_TASKS["tech-q2"])
+
+    # 1) 需求解析
+    spec = parse_requirement(task, scenario_hint=scenario or "")
+    if not spec.scenario_hint:
+        spec.scenario_hint = "tech-q2"
+    scenario_dir = Path(args.data_dir) if args.data_dir else DATA_ROOT / spec.scenario_hint
+    if not scenario_dir.is_dir():
+        print(f"[ERROR] 数据目录不存在：{scenario_dir}", file=sys.stderr)
+        return 2
+
+    print("=== 需求解析结果 ===")
+    print(spec.to_markdown())
+    print(f"数据目录：{scenario_dir}")
 
     run_id = args.run_id or f"run-{now_iso()[:19].replace(':', '').replace('-', '')}"
     run_dir = Path(args.output_root) / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-
-    data_file = Path(args.data_file)
-    if not data_file.exists():
-        print(f"[ERROR] 数据文件不存在：{data_file}", file=sys.stderr)
-        return 2
-
-    print(f"=== 多 Agent 协作开始：{run_id}（{'MOCK' if args.mock else 'REAL'}）===")
     bus = MessageBus(run_dir, run_id)
+    bus.event("REQUIREMENT_PARSED", spec=spec.to_dict())
+
+    # 2) 数据接口（真实模式自动启动；mock 模式直接读文件）
+    api_proc = None
+    api_base = None
+    if not args.no_api and not args.mock:
+        api_proc = start_mock_api(scenario_dir, args.api_port)
+        if api_proc:
+            api_base = f"http://127.0.0.1:{args.api_port}"
+
+    def tool_callback(event: dict) -> None:
+        bus.event("TOOL_CALLBACK", **event)
+
+    provider = DataProvider(scenario_dir, api_base=api_base, tool_callback=tool_callback)
+
+    # 3) 协作流程
     workflow = CollaborationWorkflow(
-        bus=bus,
-        data_file=data_file,
-        timeout=args.timeout,
-        mock=args.mock,
-        mock_reject_once=args.mock_reject_once,
+        bus=bus, spec=spec, provider=provider, timeout=args.timeout,
+        mock=args.mock, mock_reject_once=args.mock_reject_once,
         model_override=(args.model_override or None),
+        fallback_model=(args.fallback_model or None),
         thinking=(args.thinking or None),
+        output_dir=Path(args.output_dir) / spec.scenario_hint,
     )
 
     try:
-        summary = workflow.run(args.task)
-    except Exception as exc:  # noqa: BLE001 - 顶层兜底，把失败也落盘
+        summary = workflow.run(task)
+    except Exception as exc:  # noqa: BLE001
         bus.event("WORKFLOW_ERROR", error=str(exc))
         print(f"[FAILED] 协作流程中断：{exc}", file=sys.stderr)
         print(f"现场日志：{run_dir}", file=sys.stderr)
         return 1
+    finally:
+        if api_proc:
+            api_proc.terminate()
+            try:
+                api_proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                api_proc.kill()
 
     md_path, csv_path = write_reports(run_dir, summary)
-
-    print("=== 协作完成 ===")
-    print(f"审核结论：{summary['verdict']}；修订轮次：{summary['revisions']}；交接次数：{len(summary['steps'])}")
+    print("\n=== 协作完成 ===")
+    print(f"审核结论：{summary['verdict']}；修订：{summary['revisions']}；交接：{len(summary['steps'])}")
     print(f"完整日志：{md_path}")
     print(f"CSV 记录：{csv_path}")
-    print(f"最终成稿：{run_dir / 'final-report.md'}")
+    print(f"Markdown：{summary['report_md']}")
+    if summary.get("pdf"):
+        print(f"PDF：{summary['pdf']}")
+    print(f"审核报告：{summary['audit_report']}")
     return 0
 
 

@@ -1,0 +1,8 @@
+﻿序号,时间,消息ID,消息类型,发件人,收件人,主题,回复自,正文字数,回复模型,回复耗时ms,状态
+M-001,2026-12-27T21:33:16+08:00,M-001,USER_TASK,user,manager,用户下达办公汇报任务,,204,deepseek-flash,15739,replied
+M-002,2026-12-27T21:33:32+08:00,M-002,TASK_ASSIGN,manager,planner,经理分派：按数据域出大纲,M-001,652,deepseek-flash,4491,replied
+M-003,2026-12-27T21:33:37+08:00,M-003,DATA_REQUEST,planner,data-agent,规划师请求数据统计与校验,M-002,1716,deepseek-flash,4724,replied
+M-004,2026-12-27T21:33:41+08:00,M-004,DATA_RESULT,data-agent,planner,数据回传：定稿大纲,M-003,1193,deepseek-flash,5605,replied
+M-005,2026-12-27T21:33:47+08:00,M-005,OUTLINE_HANDOFF,planner,writer,大纲与数据交接：撰写完整汇报,M-004,1778,deepseek-flash,7116,replied
+M-006,2026-12-27T21:33:54+08:00,M-006,DRAFT_HANDOFF,writer,checker,初稿提交审核（含机器检查结果）,M-005,3367,deepseek-flash,4212,replied
+M-007,2026-12-27T21:33:58+08:00,M-007,REVIEW_RESULT,checker,manager,终审结论与成稿，请汇总交付,M-006,2527,deepseek-flash,5795,replied
