@@ -36,3 +36,17 @@
 2. **3 个 Skill 的 6 个脚本用例全部通过**，覆盖正常、数值、异常输入与合规/违规文档，可重复自动化回归（`tests/run-tests.ps1`）；
 3. WriterAgent 生成的汇报片段已留存为 `tests/artifacts/writer-output-重点工作成果.md`，作为可检查的输出产物；
 4. Agent 对话测试由 `tests/run-agent-tests.ps1` 驱动，原始 JSON（含 runId、模型、token 用量）保存在 `tests/logs/*.raw.json`，可复现、可审计。
+
+## 四、实验三：多 Agent 协作用例
+
+编排器：`orchestrator/`（消息总线 + 工作流）；运行方式：`python -m orchestrator`。
+
+| 编号 | 用例 | 输入/场景 | 预期 | 实际结果 | 状态 | 日志 |
+|---|---|---|---|---|---|---|
+| COLLAB-01 | 离线正常链路 | `--mock`，7 次交接 | manager→planner→data→planner→writer→checker→manager，审核通过 | 7 条消息、7 次回复，verdict=pass | ✅ 通过 | `runs/mock-ok3/`（本地演练，未归档） |
+| COLLAB-02 | 离线驳回修订循环 | `--mock --mock-reject-once` | Checker 首轮驳回→Writer 修订→复审通过，共 9 次交接 | revision=1，verdict=pass，9 条消息 | ✅ 通过 | `runs/mock-revise2/`（本地演练，未归档） |
+| COLLAB-03 | 真实端到端一次通过 | `real-collab-04`，deepseek-flash，thinking=off | 5 个 Agent 按序协作，Checker 初审通过，Manager 汇总 | 7 次交接，总模型耗时约 46s，verdict=pass，0 修订；消息台账/收发件箱/提示词/原始 JSON 齐全 | ✅ 通过 | [collaboration/real-collab-04-pass/](logs/collaboration/real-collab-04-pass/collaboration-log.md) |
+| COLLAB-04 | 真实驳回-修订-复审循环 | `real-collab-02` | 首轮审核需修改，Writer 修订后复审，流程不中断 | 9 次交接、1 轮修订；复审仍有占位符意见（暴露写作范围问题，已在调试报告记录并修复） | ✅ 循环机制验证通过（内容问题已修复，见 COLLAB-03） | [collaboration/real-collab-02-revision-loop/](logs/collaboration/real-collab-02-revision-loop/collaboration-log.md) |
+| COLLAB-05 | 故障隔离与降级 | `real-collab-01` 复审 provider 超时 | 记录错误事件、保留现场、不丢失已有消息 | 超时错误与 76 次工具调用记录留存；后续加入重试与尾步降级 | ✅ 已复现并修复 | [../docs/debug-evidence/](../docs/debug-evidence/run01-checker-timeout-error.txt) |
+
+协作时序图：[`docs/sequence-diagram.md`](../docs/sequence-diagram.md)；通信协议：[`docs/communication-protocol.md`](../docs/communication-protocol.md)；调试报告：[`docs/debug-report.md`](../docs/debug-report.md)。

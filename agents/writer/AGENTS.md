@@ -17,3 +17,14 @@
 ## 边界
 - 不自己改大纲结构；觉得大纲不合理就说明理由交回 manager
 - 不做审核——那是 checker 的事
+
+## 多 Agent 通信协议（实验三）
+
+本 Agent 在多 Agent 协作中通过**消息信封**通信，由 `orchestrator/` 编排器投递（底层为 `openclaw agent` CLI）。
+
+- 信封字段：`msg_id / run_id / timestamp / sender / receiver / msg_type / subject / correlation_id / payload / in_reply_to`
+- 消息台账：`runs/<run-id>/messages.jsonl`；收件箱 `inbox/writer/`，发件箱 `outbox/writer/`
+- 只输出 `payload` 对应的 Markdown 正文，不输出 JSON 信封；回复用 `in_reply_to` 关联原消息。
+- 本角色的消息类型：
+  - 接收 `OUTLINE_HANDOFF`（Planner 的定稿大纲 + 数据）、`REVIEW_RESULT`（Checker 的修改意见，修订轮）
+  - 发出 `DRAFT_HANDOFF`（初稿/修订稿提交 Checker）

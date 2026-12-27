@@ -1,0 +1,87 @@
+{
+  "run_id": "real-collab-04",
+  "finished_at": "2026-12-27T20:00:24+08:00",
+  "mode": "real",
+  "verdict": "pass",
+  "revisions": 0,
+  "steps": [
+    {
+      "step": "manager_intake",
+      "msg_id": "M-001",
+      "from": "user",
+      "to": "manager",
+      "type": "USER_TASK",
+      "subject": "用户下达季度汇报任务",
+      "model": "deepseek-flash",
+      "duration_ms": 16279,
+      "reply_chars": 747
+    },
+    {
+      "step": "planner_outline",
+      "msg_id": "M-002",
+      "from": "manager",
+      "to": "planner",
+      "type": "TASK_ASSIGN",
+      "subject": "经理分派：产出汇报大纲与数据需求",
+      "model": "deepseek-flash",
+      "duration_ms": 4817,
+      "reply_chars": 599
+    },
+    {
+      "step": "data_request",
+      "msg_id": "M-003",
+      "from": "planner",
+      "to": "data-agent",
+      "type": "DATA_REQUEST",
+      "subject": "规划师请求项目进度统计数据",
+      "model": "deepseek-flash",
+      "duration_ms": 4877,
+      "reply_chars": 506
+    },
+    {
+      "step": "planner_final",
+      "msg_id": "M-004",
+      "from": "data-agent",
+      "to": "planner",
+      "type": "DATA_RESULT",
+      "subject": "数据结果回传：请结合数据定稿大纲",
+      "model": "deepseek-flash",
+      "duration_ms": 7579,
+      "reply_chars": 991
+    },
+    {
+      "step": "writer_draft",
+      "msg_id": "M-005",
+      "from": "planner",
+      "to": "writer",
+      "type": "OUTLINE_HANDOFF",
+      "subject": "大纲与数据交接：撰写完整工作汇报",
+      "model": "deepseek-flash",
+      "duration_ms": 6720,
+      "reply_chars": 1487
+    },
+    {
+      "step": "checker_review",
+      "msg_id": "M-006",
+      "from": "writer",
+      "to": "checker",
+      "type": "DRAFT_HANDOFF",
+      "subject": "初稿提交审核",
+      "model": "deepseek-flash",
+      "duration_ms": 5036,
+      "reply_chars": 312
+    },
+    {
+      "step": "manager_final",
+      "msg_id": "M-007",
+      "from": "checker",
+      "to": "manager",
+      "type": "REVIEW_RESULT",
+      "subject": "终审结论与成稿，请汇总交付",
+      "model": "deepseek-flash",
+      "duration_ms": 5605,
+      "reply_chars": 1002
+    }
+  ],
+  "final_report": "**交付说明**：本次协作共 7 次 Agent 交接，依次经过 planner（大纲）、data-agent（数据整理）、writer（成稿）、checker（终审）；Writer 修订 0 轮，终审一次审核通过、无需修订，结论为 pass。\n\n---\n\n# 季度工作汇报\n\n本季度共跟踪 5 个项目：已完成 2 项（40%）、进行中 2 项（40%）、未开始 1 项（20%），平均完成度 58%。数据来源为 `tests/data/project-progress.csv`。\n\n## 一、工作概述\n\n- 数据来源：`tests/data/project-progress.csv`，5 条数据行，字段为项目名称、负责人、状态、完成度。\n- 总量：已完成 2 项（40%）、进行中 2 项（40%）、未开始 1 项（20%）；平均完成度 58%（合计 290%）。\n\n## 二、重点工作成果\n\n- 已完成：课程PPT制作 100%、实验室值班 100%。\n- 进行中：OpenClaw多Agent实验 60%、文献综述 30%。\n- 未开始：期末论文 0%。\n- 说明：评价仅依据完成度这一量化指标，定性维度现有数据缺少字段支撑。\n\n## 三、项目进度\n\n| 状态 | 项目数 | 占比 | 项目及完成度 |\n|---|---|---|---|\n| 已完成 | 2 | 40% | 课程PPT制作 100%、实验室值班 100% |\n| 进行中 | 2 | 40% | OpenClaw多Agent实验 60%、文献综述 30% |\n| 未开始 | 1 | 20% | 期末论文 0% |\n\n风险提示：期末论文、文献综述推进滞后，应重点跟踪。CSV 无时间字段，关键节点与里程碑无法判定。\n\n## 四、存在问题\n\n- 未开始项占比 20%，期末论文尚未启动。\n- 低完成度项目（文献综述 30%、OpenClaw多Agent实验 60%）需加大推进力度。\n- 状态列无“延期”取值，延期项统计为 0；缺截止时间字段，是否超期无法判定。\n- 数据缺口：时间节点、里程碑、工时等字段缺失。\n\n## 五、下一步计划\n\n- 优先推进 OpenClaw多Agent实验（60%）与文献综述（30%）。\n- 推动期末论文尽快启动。\n- 按现有“状态与完成度”字段定期更新台账；更新周期与完成日期需补充计划数据。"
+}

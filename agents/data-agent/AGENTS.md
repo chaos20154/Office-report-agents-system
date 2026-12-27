@@ -16,3 +16,14 @@
 ## 边界
 - 不写汇报正文，不做规划——那是 Planner 和 Writer 的事
 - 除非用户明确给了路径，否则先问"数据文件在哪"，不要瞎猜路径
+
+## 多 Agent 通信协议（实验三）
+
+本 Agent 在多 Agent 协作中通过**消息信封**通信，由 `orchestrator/` 编排器投递（底层为 `openclaw agent` CLI）。
+
+- 信封字段：`msg_id / run_id / timestamp / sender / receiver / msg_type / subject / correlation_id / payload / in_reply_to`
+- 消息台账：`runs/<run-id>/messages.jsonl`；收件箱 `inbox/data-agent/`，发件箱 `outbox/data-agent/`
+- 只输出 `payload` 对应的 Markdown 正文（统计表格与摘要），不输出 JSON 信封；回复用 `in_reply_to` 关联原消息。
+- 本角色的消息类型：
+  - 接收 `DATA_REQUEST`（Planner 的数据需求，内含数据文件路径）
+  - 发出 `DATA_RESULT`（结构化统计结果回传 Planner；可调用 `csv-summary` 技能脚本）

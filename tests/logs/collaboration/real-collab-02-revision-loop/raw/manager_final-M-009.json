@@ -1,0 +1,403 @@
+{
+  "runId": "abfbaed9-d759-4987-a247-fa7974724a9a",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "**协作过程**：本流程依次经过 planner 出大纲、data-agent 整理数据、writer 撰写正文、checker 审核；最终审核未通过，原因在于原稿未提供第三、四章正文。下面给出 checker 返回的修订稿原样交付，未自行补充内容。\n\n---\n\n# 本季度工作汇报（修订稿）\n\n本季度围绕 5 个项目推进工作，其中 2 项已完成，完成率 40%；5 个项目分别由张三、李四、孙七、王五、赵六五位负责人推进。\n\n## 一、总体概况\n\n本季度共跟踪 5 个项目，负责人为张三、李四、孙七、王五、赵六。按状态划分：已完成 2 项，进行中 3 项，未开始 0 项。已完成的项目为课程PPT制作（李四，100%）与实验室值班（孙七，100%），其余由张三、王五、赵六负责的项目处于进行中状态。\n\n## 二、重点工作成果\n\n本季度跟踪的 5 个项目中，有 2 项已完成，完成率为 40%（2/5），具体如下：\n\n| 项目名称 | 负责人 | 状态 | 完成度 |\n|---|---|---|---:|\n| 课程PPT制作 | 李四 | 已完成 | 100% |\n| 实验室值班 | 孙七 | 已完成 | 100% |\n\n**成果亮点**：上述两项成果共同支撑本季度 40% 的完成率。\n\n## 三、存在问题\n\n具体问题描述待补充。已完成 2 项，进行中 3 项，项目推进节奏总体符合预期。\n\n## 四、下一步措施\n\n具体措施待补充。建议优先跟进 3 项进行中项目，确保责任落实到张三、王五、赵六三位负责人。\n\n## 五、下一步计划\n\n按既有排期推进 3 项进行中项目，保持已完成项目的成果质量。\n\n---\n\n**待补充说明**：第三章“存在问题”与第四章“下一步措施”的具体正文未在原稿中出现，checker 未自行编造，仅保留“待补充”占位；待你提供这两章正文后可立即替换定稿。",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 2133,
+      "agentMeta": {
+        "sessionId": "82d22bdc-15ff-4a54-a913-c8d2e4c9d300",
+        "sessionFile": "agent:manager:real-collab-02-manager_final-m-009",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "contextTokens": 1000000,
+        "contextTokensSource": "resolved-v1",
+        "agentHarnessId": "openclaw",
+        "credentialSource": {
+          "kind": "profile"
+        },
+        "usage": {
+          "usageReport": {
+            "state": "available"
+          },
+          "input": 1453,
+          "output": 468,
+          "cacheRead": 13696,
+          "cacheWrite": 0,
+          "total": 15617,
+          "cost": {
+            "total": 0.001079676
+          }
+        },
+        "lastCallUsage": {
+          "input": 1453,
+          "output": 468,
+          "cacheRead": 13696,
+          "cacheWrite": 0,
+          "cacheTelemetry": {
+            "state": "available"
+          },
+          "cost": {
+            "total": 0.001079676
+          },
+          "contextUsage": {
+            "state": "available",
+            "promptTokens": 15149,
+            "totalTokens": 15617
+          },
+          "usageReport": {
+            "state": "available"
+          },
+          "reasoningTokens": 0,
+          "total": 15617
+        },
+        "promptTokens": 15149,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1798372637735,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 19714,
+          "contextTokenBudget": 1000000,
+          "promptBudgetBeforeReserve": 980000,
+          "reserveTokens": 20000,
+          "effectiveReserveTokens": 20000,
+          "remainingPromptBudgetTokens": 960286,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 0,
+          "unwindowedMessageCount": 0,
+          "sessionId": "82d22bdc-15ff-4a54-a913-c8d2e4c9d300"
+        },
+        "codeModeEngaged": true,
+        "assistantTurns": 1,
+        "bridgeCalls": {
+          "search": 0,
+          "describe": 0,
+          "call": 0
+        },
+        "costUsd": 0.001079676,
+        "terminalReceipt": {
+          "runId": "abfbaed9-d759-4987-a247-fa7974724a9a",
+          "sessionId": "82d22bdc-15ff-4a54-a913-c8d2e4c9d300",
+          "turnId": "abfbaed9-d759-4987-a247-fa7974724a9a",
+          "requested": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "effective": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash"
+          },
+          "successfulToolNames": [],
+          "rerouted": false,
+          "terminalDisposition": "visible"
+        }
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1798372637628,
+        "sessionId": "82d22bdc-15ff-4a54-a913-c8d2e4c9d300",
+        "sessionKey": "agent:manager:real-collab-02-manager_final-m-009",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "workspaceDir": "C:\\Users\\20154\\.openclaw\\agents\\manager\\workspace",
+        "bootstrapMaxChars": 20000,
+        "bootstrapTotalMaxChars": 60000,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "off",
+          "sandboxed": false
+        },
+        "systemPrompt": {
+          "chars": 38790,
+          "hash": "12b491fe3929593f242899b5380475d4e86e474782454f584c0b2b0e1b3aaea3",
+          "projectContextChars": 5229,
+          "nonProjectContextChars": 33561
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\manager\\workspace\\AGENTS.md",
+            "missing": false,
+            "rawChars": 594,
+            "injectedChars": 594,
+            "truncated": false
+          },
+          {
+            "name": "SOUL.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\manager\\workspace\\SOUL.md",
+            "missing": false,
+            "rawChars": 1526,
+            "injectedChars": 1526,
+            "truncated": false
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\manager\\workspace\\IDENTITY.md",
+            "missing": false,
+            "rawChars": 1453,
+            "injectedChars": 1453,
+            "truncated": false
+          },
+          {
+            "name": "USER.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\manager\\workspace\\USER.md",
+            "missing": false,
+            "rawChars": 1136,
+            "injectedChars": 1136,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 11138,
+          "hash": "f83449b7d5513baaa8624f4fae54feabcae913ba8c68832ad48cdfed57979f26",
+          "entries": [
+            {
+              "name": "automate",
+              "blockChars": 179
+            },
+            {
+              "name": "autopilot",
+              "blockChars": 233
+            },
+            {
+              "name": "browser-automation",
+              "blockChars": 324
+            },
+            {
+              "name": "canvas",
+              "blockChars": 928
+            },
+            {
+              "name": "clawhub",
+              "blockChars": 301
+            },
+            {
+              "name": "control-ui",
+              "blockChars": 341
+            },
+            {
+              "name": "create-hook",
+              "blockChars": 275
+            },
+            {
+              "name": "create-rule",
+              "blockChars": 373
+            },
+            {
+              "name": "create-skill",
+              "blockChars": 237
+            },
+            {
+              "name": "diagram-maker",
+              "blockChars": 267
+            },
+            {
+              "name": "healthcheck",
+              "blockChars": 279
+            },
+            {
+              "name": "loop",
+              "blockChars": 223
+            },
+            {
+              "name": "meme-maker",
+              "blockChars": 252
+            },
+            {
+              "name": "new-repo",
+              "blockChars": 395
+            },
+            {
+              "name": "node-connect",
+              "blockChars": 336
+            },
+            {
+              "name": "node-inspect-debugger",
+              "blockChars": 278
+            },
+            {
+              "name": "notion",
+              "blockChars": 273
+            },
+            {
+              "name": "origin",
+              "blockChars": 401
+            },
+            {
+              "name": "python-debugpy",
+              "blockChars": 266
+            },
+            {
+              "name": "review-bugbot",
+              "blockChars": 187
+            },
+            {
+              "name": "review-security",
+              "blockChars": 200
+            },
+            {
+              "name": "sdk",
+              "blockChars": 1025
+            },
+            {
+              "name": "share",
+              "blockChars": 428
+            },
+            {
+              "name": "skill-creator",
+              "blockChars": 285
+            },
+            {
+              "name": "spike",
+              "blockChars": 252
+            },
+            {
+              "name": "split-to-prs",
+              "blockChars": 260
+            },
+            {
+              "name": "statusline",
+              "blockChars": 341
+            },
+            {
+              "name": "update-cli-config",
+              "blockChars": 416
+            },
+            {
+              "name": "update-cursor-settings",
+              "blockChars": 386
+            },
+            {
+              "name": "visualize",
+              "blockChars": 446
+            },
+            {
+              "name": "weather",
+              "blockChars": 290
+            }
+          ]
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 9883,
+          "entries": [
+            {
+              "name": "exec",
+              "summaryChars": 2583,
+              "summaryHash": "2010000d2911a453b7cac2d7709af3f86bb45bcab847fda88c8a416e97f72014",
+              "schemaChars": 882,
+              "schemaHash": "40e8d0944637b9032403444f67ffeebb54e30f396f5ae11e709020e09d6c1bb8",
+              "propertiesCount": 4
+            },
+            {
+              "name": "wait",
+              "summaryChars": 275,
+              "summaryHash": "2db377c550f3038694010055b3232c0482f26cecae07a669ab52b72d3915212b",
+              "schemaChars": 187,
+              "schemaHash": "5e934a73950ea21b1575e4017178c859b51c1091b0d666b7d05308f3dffadb8e",
+              "propertiesCount": 1
+            },
+            {
+              "name": "computer",
+              "summaryChars": 694,
+              "summaryHash": "661715d56b741f0272478ef81dcf50f5387bf1eec5ae1a8f05766c5e70501351",
+              "schemaChars": 5047,
+              "schemaHash": "d33a80472039ae1b6f2451f15e22bf4e99371c8f423b95e761fbc30c1161c03c",
+              "propertiesCount": 54
+            },
+            {
+              "name": "message",
+              "summaryChars": 64,
+              "summaryHash": "c76c94110d6313f5f35415528841472d4003682533cb3a07c48a9001bb63baae",
+              "schemaChars": 2672,
+              "schemaHash": "2cb7ed6a5cfb23b1991b0f9f2dd46b14e1cf9160ebf23e86d6f3eadcf4acdde1",
+              "propertiesCount": 31
+            },
+            {
+              "name": "openclaw",
+              "summaryChars": 456,
+              "summaryHash": "45212b5ccc76e78f8dc05e9a9d90d721c53f16f18ee08a23a5868020bbe24f6d",
+              "schemaChars": 196,
+              "schemaHash": "9956b2b6fde1ca6ca3d035b66217a09c717a6503aa4e59a2ce184dbf67849bd3",
+              "propertiesCount": 2
+            },
+            {
+              "name": "sessions_yield",
+              "summaryChars": 408,
+              "summaryHash": "470a8575514ff51a8f6eec8abb2a40c7f87f58bf706c1198728a0168c73e5e22",
+              "schemaChars": 539,
+              "schemaHash": "a5313700805e438f5ff8096b2d6074432400b6bf8ef9d1e5728a825869930de1",
+              "propertiesCount": 3
+            },
+            {
+              "name": "view_image",
+              "summaryChars": 251,
+              "summaryHash": "e2376193be463d237e7adf38be13783d31bd56422917718b2dd6f3fd6ed216f2",
+              "schemaChars": 360,
+              "schemaHash": "d8118d854eb7c2cb3e6ce3b36dc55f653a1a868c02c411f95ace140807ab81a3",
+              "propertiesCount": 5
+            }
+          ]
+        },
+        "currentTurn": {
+          "promptChars": 1689,
+          "runtimeContextChars": 265,
+          "modelOnlyPromptChars": 0
+        }
+      },
+      "finalPromptText": "你是 OpenClaw 多 Agent 协作系统中的 项目经理 ManagerAgent。\r\n\r\n【通信协议】你收到的是一条消息信封。请只输出消息正文（Markdown），不要输出 JSON 信封、不要复述本说明、不要寒暄。\r\n\r\n【收到的消息】\r\n- 消息编号：M-009\r\n- 发件人：审核员 CheckerAgent（checker）\r\n- 消息类型：REVIEW_RESULT\r\n- 主题：终审结论与成稿，请汇总交付\r\n- 关联编号：real-collab-02\r\n- 回复自：M-008\r\n\r\n【消息正文】\r\n【终审结论】\r\n审核结果：需修改\r\n\r\n1. **完整性**：五个章节都在，没有整章缺失；但第三章的“具体问题描述待补充”和第四章的“具体措施待补充”仍是占位内容。这两章的原稿正文均未提供，需由 manager 补交后替换。\r\n2. **数据一致性**：通过与表格核对，正文中 5 个项目、2 项已完成、3 项进行中、40%（2/5）以及各位负责人的对应关系都一致，没有凭空出现的数字。\r\n3. **格式规范**：标题层级没有跳级，表格已闭合且没有问题，没有乱码和半截句子；但第三章、第四章、第五章正文中直接出现“待补充”这个占位词，正式提交前须清除。\r\n4. **可读性**：开头的概述与“二、重点工作成果”的内容重复，建议删去概述中与“已完成 2 项、完成率 40%”重复的表述；结尾处，“五、下一步计划”虽已列出内容，但仍标为“下一步计划待补充”，请去掉这个前缀后定稿。\r\n\r\n【最终成稿】\r\n# 本季度工作汇报（修订稿）\r\n\r\n本季度围绕 5 个项目推进工作，其中 2 项已完成，完成率 40%；5 个项目分别由张三、李四、孙七、王五、赵六五位负责人推进。\r\n\r\n## 一、总体概况\r\n\r\n本季度共跟踪 5 个项目，负责人为张三、李四、孙七、王五、赵六。按状态划分：已完成 2 项，进行中 3 项，未开始 0 项。已完成的项目为课程PPT制作（李四，100%）与实验室值班（孙七，100%），其余由张三、王五、赵六负责的项目处于进行中状态。\r\n\r\n## 二、重点工作成果\r\n\r\n本季度跟踪的 5 个项目中，有 2 项已完成，完成率为 40%（2/5），具体如下：\r\n\r\n| 项目名称 | 负责人 | 状态 | 完成度 |\r\n|---|---|---|---:|\r\n| 课程PPT制作 | 李四 | 已完成 | 100% |\r\n| 实验室值班 | 孙七 | 已完成 | 100% |\r\n\r\n**成果亮点**：上述两项成果共同支撑本季度 40% 的完成率。\r\n\r\n## 三、存在问题\r\n\r\n具体问题描述待补充。已完成 2 项，进行中 3 项，项目推进节奏总体符合预期。\r\n\r\n## 四、下一步措施\r\n\r\n具体措施待补充。建议优先跟进 3 项进行中项目，确保责任落实到张三、王五、赵六三位负责人。\r\n\r\n## 五、下一步计划\r\n\r\n下一步计划待补充：按既有排期推进 3 项进行中项目，保持已完成项目的成果质量。\r\n\r\n---\r\n\r\n**备注**：原稿第三章和第四章的具体内容未在原稿及审核意见中给出，且本次修订不得自行补充逾期或排期数字；如需完整表述，请 manager 提供这两章正文后我再替换“待补充”部分。\r\n\r\n【本步任务】\r\n汇总本次协作过程（经过哪些 Agent、是否修订），向用户输出最终交付说明，并附上最终成稿。\r\n\r\n【输出与工具约束（必须遵守）】\r\n1. 本次数据已内联在消息正文中。禁止调用 exec、read、write、sessions_history、sessions_search 等任何工具，禁止读取其他文件或历史会话，直接基于正文作答。\r\n2. 只输出最终 Markdown 正文；不要输出 JSON、不要复述指令、不要写“收到/好的”之类开场白。\r\n3. 篇幅：不超过 500 字，先给协作过程一句话，再给最终成稿。宁可简短切题，也不要扩写成完整长报告。\r\n4. 所有数字只能使用消息正文中出现的，不得估算、补全或编造。",
+      "finalAssistantVisibleText": "**协作过程**：本流程依次经过 planner 出大纲、data-agent 整理数据、writer 撰写正文、checker 审核；最终审核未通过，原因在于原稿未提供第三、四章正文。下面给出 checker 返回的修订稿原样交付，未自行补充内容。\n\n---\n\n# 本季度工作汇报（修订稿）\n\n本季度围绕 5 个项目推进工作，其中 2 项已完成，完成率 40%；5 个项目分别由张三、李四、孙七、王五、赵六五位负责人推进。\n\n## 一、总体概况\n\n本季度共跟踪 5 个项目，负责人为张三、李四、孙七、王五、赵六。按状态划分：已完成 2 项，进行中 3 项，未开始 0 项。已完成的项目为课程PPT制作（李四，100%）与实验室值班（孙七，100%），其余由张三、王五、赵六负责的项目处于进行中状态。\n\n## 二、重点工作成果\n\n本季度跟踪的 5 个项目中，有 2 项已完成，完成率为 40%（2/5），具体如下：\n\n| 项目名称 | 负责人 | 状态 | 完成度 |\n|---|---|---|---:|\n| 课程PPT制作 | 李四 | 已完成 | 100% |\n| 实验室值班 | 孙七 | 已完成 | 100% |\n\n**成果亮点**：上述两项成果共同支撑本季度 40% 的完成率。\n\n## 三、存在问题\n\n具体问题描述待补充。已完成 2 项，进行中 3 项，项目推进节奏总体符合预期。\n\n## 四、下一步措施\n\n具体措施待补充。建议优先跟进 3 项进行中项目，确保责任落实到张三、王五、赵六三位负责人。\n\n## 五、下一步计划\n\n按既有排期推进 3 项进行中项目，保持已完成项目的成果质量。\n\n---\n\n**待补充说明**：第三章“存在问题”与第四章“下一步措施”的具体正文未在原稿中出现，checker 未自行编造，仅保留“待补充”占位；待你提供这两章正文后可立即替换定稿。",
+      "finalAssistantRawText": "**协作过程**：本流程依次经过 planner 出大纲、data-agent 整理数据、writer 撰写正文、checker 审核；最终审核未通过，原因在于原稿未提供第三、四章正文。下面给出 checker 返回的修订稿原样交付，未自行补充内容。\n\n---\n\n# 本季度工作汇报（修订稿）\n\n本季度围绕 5 个项目推进工作，其中 2 项已完成，完成率 40%；5 个项目分别由张三、李四、孙七、王五、赵六五位负责人推进。\n\n## 一、总体概况\n\n本季度共跟踪 5 个项目，负责人为张三、李四、孙七、王五、赵六。按状态划分：已完成 2 项，进行中 3 项，未开始 0 项。已完成的项目为课程PPT制作（李四，100%）与实验室值班（孙七，100%），其余由张三、王五、赵六负责的项目处于进行中状态。\n\n## 二、重点工作成果\n\n本季度跟踪的 5 个项目中，有 2 项已完成，完成率为 40%（2/5），具体如下：\n\n| 项目名称 | 负责人 | 状态 | 完成度 |\n|---|---|---|---:|\n| 课程PPT制作 | 李四 | 已完成 | 100% |\n| 实验室值班 | 孙七 | 已完成 | 100% |\n\n**成果亮点**：上述两项成果共同支撑本季度 40% 的完成率。\n\n## 三、存在问题\n\n具体问题描述待补充。已完成 2 项，进行中 3 项，项目推进节奏总体符合预期。\n\n## 四、下一步措施\n\n具体措施待补充。建议优先跟进 3 项进行中项目，确保责任落实到张三、王五、赵六三位负责人。\n\n## 五、下一步计划\n\n按既有排期推进 3 项进行中项目，保持已完成项目的成果质量。\n\n---\n\n**待补充说明**：第三章“存在问题”与第四章“下一步措施”的具体正文未在原稿中出现，checker 未自行编造，仅保留“待补充”占位；待你提供这两章正文后可立即替换定稿。",
+      "replayInvalid": false,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "executionTrace": {
+        "winnerProvider": "deepseek",
+        "winnerModel": "deepseek-flash",
+        "attempts": [
+          {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "authMode": "auth-profile",
+        "thinking": "off"
+      },
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      },
+      "finalAssistantMessageRawText": "**协作过程**：本流程依次经过 planner 出大纲、data-agent 整理数据、writer 撰写正文、checker 审核；最终审核未通过，原因在于原稿未提供第三、四章正文。下面给出 checker 返回的修订稿原样交付，未自行补充内容。\n\n---\n\n# 本季度工作汇报（修订稿）\n\n本季度围绕 5 个项目推进工作，其中 2 项已完成，完成率 40%；5 个项目分别由张三、李四、孙七、王五、赵六五位负责人推进。\n\n## 一、总体概况\n\n本季度共跟踪 5 个项目，负责人为张三、李四、孙七、王五、赵六。按状态划分：已完成 2 项，进行中 3 项，未开始 0 项。已完成的项目为课程PPT制作（李四，100%）与实验室值班（孙七，100%），其余由张三、王五、赵六负责的项目处于进行中状态。\n\n## 二、重点工作成果\n\n本季度跟踪的 5 个项目中，有 2 项已完成，完成率为 40%（2/5），具体如下：\n\n| 项目名称 | 负责人 | 状态 | 完成度 |\n|---|---|---|---:|\n| 课程PPT制作 | 李四 | 已完成 | 100% |\n| 实验室值班 | 孙七 | 已完成 | 100% |\n\n**成果亮点**：上述两项成果共同支撑本季度 40% 的完成率。\n\n## 三、存在问题\n\n具体问题描述待补充。已完成 2 项，进行中 3 项，项目推进节奏总体符合预期。\n\n## 四、下一步措施\n\n具体措施待补充。建议优先跟进 3 项进行中项目，确保责任落实到张三、王五、赵六三位负责人。\n\n## 五、下一步计划\n\n按既有排期推进 3 项进行中项目，保持已完成项目的成果质量。\n\n---\n\n**待补充说明**：第三章“存在问题”与第四章“下一步措施”的具体正文未在原稿中出现，checker 未自行编造，仅保留“待补充”占位；待你提供这两章正文后可立即替换定稿。",
+      "terminalReply": {
+        "disposition": "visible",
+        "text": "**协作过程**：本流程依次经过 planner 出大纲、data-agent 整理数据、writer 撰写正文、checker 审核；最终审核未通过，原因在于原稿未提供第三、四章正文。下面给出 checker 返回的修订稿原样交付，未自行补充内容。\n\n---\n\n# 本季度工作汇报（修订稿）\n\n本季度围绕 5 个项目推进工作，其中 2 项已完成，完成率 40%；5 个项目分别由张三、李四、孙七、王五、赵六五位负责人推进。\n\n## 一、总体概况\n\n本季度共跟踪 5 个项目，负责人为张三、李四、孙七、王五、赵六。按状态划分：已完成 2 项，进行中 3 项，未开始 0 项。已完成的项目为课程PPT制作（李四，100%）与实验室值班（孙七，100%），其余由张三、王五、赵六负责的项目处于进行中状态。\n\n## 二、重点工作成果\n\n本季度跟踪的 5 个项目中，有 2 项已完成，完成率为 40%（2/5），具体如下：\n\n| 项目名称 | 负责人 | 状态 | 完成度 |\n|---|---|---|---:|\n| 课程PPT制作 | 李四 | 已完成 | 100% |\n| 实验室值班 | 孙七 | 已完成 | 100% |\n\n**成果亮点**：上述两项成果共同支撑本季度 40% 的完成率。\n\n## 三、存在问题\n\n具体问题描述待补充。已完成 2 项，进行中 3 项，项目推进节奏总体符合预期。\n\n## 四、下一步措施\n\n具体措施待补充。建议优先跟进 3 项进行中项目，确保责任落实到张三、王五、赵六三位负责人。\n\n## 五、下一步计划\n\n按既有排期推进 3 项进行中项目，保持已完成项目的成果质量。\n\n---\n\n**待补充说明**：第三章“存在问题”与第四章“下一步措施”的具体正文未在原稿中出现，checker 未自行编造，仅保留“待补充”占位；待你提供这两章正文后可立即替换定稿。"
+      }
+    },
+    "sourceReplyDeliveryState": "missing"
+  }
+}

@@ -1,0 +1,48 @@
+{"ts": "2026-12-27T19:56:20+08:00", "event": "WORKFLOW_START", "run_id": "real-collab-02", "mock": false, "data_file": "C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\tests\\data\\project-progress.csv"}
+{"ts": "2026-12-27T19:56:20+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-001", "sender": "user", "receiver": "manager", "msg_type": "USER_TASK", "subject": "用户下达季度汇报任务", "in_reply_to": null, "chars": 88}
+{"ts": "2026-12-27T19:56:20+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-001", "sender": "user", "receiver": "manager", "msg_type": "USER_TASK"}
+{"ts": "2026-12-27T19:56:20+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "manager_intake", "agent": "manager", "msg_id": "M-001"}
+{"ts": "2026-12-27T19:56:26+08:00", "event": "AGENT_REPLY", "run_id": "60ac269c-8485-4164-889f-0fb1122c9e45", "msg_id": "M-001", "sender": "manager", "receiver": "user", "reply_chars": 571, "model": "deepseek-flash", "duration_ms": 5650}
+{"ts": "2026-12-27T19:56:26+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "manager_intake", "agent": "manager", "msg_id": "M-001", "model": "deepseek-flash", "duration_ms": 5650}
+{"ts": "2026-12-27T19:56:26+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-002", "sender": "manager", "receiver": "planner", "msg_type": "TASK_ASSIGN", "subject": "经理分派：产出汇报大纲与数据需求", "in_reply_to": "M-001", "chars": 571}
+{"ts": "2026-12-27T19:56:26+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-002", "sender": "manager", "receiver": "planner", "msg_type": "TASK_ASSIGN"}
+{"ts": "2026-12-27T19:56:26+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "planner_outline", "agent": "planner", "msg_id": "M-002"}
+{"ts": "2026-12-27T19:56:31+08:00", "event": "AGENT_REPLY", "run_id": "cd3b3ecf-9491-4ddb-a29c-6485543ef436", "msg_id": "M-002", "sender": "planner", "receiver": "manager", "reply_chars": 503, "model": "deepseek-flash", "duration_ms": 5536}
+{"ts": "2026-12-27T19:56:31+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "planner_outline", "agent": "planner", "msg_id": "M-002", "model": "deepseek-flash", "duration_ms": 5536}
+{"ts": "2026-12-27T19:56:31+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-003", "sender": "planner", "receiver": "data-agent", "msg_type": "DATA_REQUEST", "subject": "规划师请求项目进度统计数据", "in_reply_to": "M-002", "chars": 676}
+{"ts": "2026-12-27T19:56:31+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-003", "sender": "planner", "receiver": "data-agent", "msg_type": "DATA_REQUEST"}
+{"ts": "2026-12-27T19:56:31+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "data_request", "agent": "data-agent", "msg_id": "M-003"}
+{"ts": "2026-12-27T19:56:36+08:00", "event": "AGENT_REPLY", "run_id": "84447acf-f50d-4bcf-917e-cb11ad849b7e", "msg_id": "M-003", "sender": "data-agent", "receiver": "planner", "reply_chars": 593, "model": "deepseek-flash", "duration_ms": 5069}
+{"ts": "2026-12-27T19:56:36+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "data_request", "agent": "data-agent", "msg_id": "M-003", "model": "deepseek-flash", "duration_ms": 5069}
+{"ts": "2026-12-27T19:56:36+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-004", "sender": "data-agent", "receiver": "planner", "msg_type": "DATA_RESULT", "subject": "数据结果回传：请结合数据定稿大纲", "in_reply_to": "M-003", "chars": 1114}
+{"ts": "2026-12-27T19:56:36+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-004", "sender": "data-agent", "receiver": "planner", "msg_type": "DATA_RESULT"}
+{"ts": "2026-12-27T19:56:36+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "planner_final", "agent": "planner", "msg_id": "M-004"}
+{"ts": "2026-12-27T19:56:42+08:00", "event": "AGENT_REPLY", "run_id": "2654b8ee-df8a-4d7e-a32a-b9079d9656fa", "msg_id": "M-004", "sender": "planner", "receiver": "data-agent", "reply_chars": 756, "model": "deepseek-flash", "duration_ms": 5536}
+{"ts": "2026-12-27T19:56:42+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "planner_final", "agent": "planner", "msg_id": "M-004", "model": "deepseek-flash", "duration_ms": 5536}
+{"ts": "2026-12-27T19:56:42+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-005", "sender": "planner", "receiver": "writer", "msg_type": "OUTLINE_HANDOFF", "subject": "大纲与数据交接：撰写重点工作成果", "in_reply_to": "M-004", "chars": 1365}
+{"ts": "2026-12-27T19:56:42+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-005", "sender": "planner", "receiver": "writer", "msg_type": "OUTLINE_HANDOFF"}
+{"ts": "2026-12-27T19:56:42+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "writer_draft", "agent": "writer", "msg_id": "M-005"}
+{"ts": "2026-12-27T19:56:47+08:00", "event": "AGENT_REPLY", "run_id": "e9d288b8-39ff-425c-a1b6-f5d0ebbb18a3", "msg_id": "M-005", "sender": "writer", "receiver": "planner", "reply_chars": 264, "model": "deepseek-flash", "duration_ms": 4829}
+{"ts": "2026-12-27T19:56:47+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "writer_draft", "agent": "writer", "msg_id": "M-005", "model": "deepseek-flash", "duration_ms": 4829}
+{"ts": "2026-12-27T19:56:47+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-006", "sender": "writer", "receiver": "checker", "msg_type": "DRAFT_HANDOFF", "subject": "初稿提交审核", "in_reply_to": "M-005", "chars": 1036}
+{"ts": "2026-12-27T19:56:47+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-006", "sender": "writer", "receiver": "checker", "msg_type": "DRAFT_HANDOFF"}
+{"ts": "2026-12-27T19:56:47+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "checker_review", "agent": "checker", "msg_id": "M-006"}
+{"ts": "2026-12-27T19:56:52+08:00", "event": "AGENT_REPLY", "run_id": "8257ed25-03b7-48ae-be07-7c5710c92f49", "msg_id": "M-006", "sender": "checker", "receiver": "writer", "reply_chars": 469, "model": "deepseek-flash", "duration_ms": 5692}
+{"ts": "2026-12-27T19:56:52+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "checker_review", "agent": "checker", "msg_id": "M-006", "model": "deepseek-flash", "duration_ms": 5692}
+{"ts": "2026-12-27T19:56:52+08:00", "event": "REVISION_LOOP", "run_id": "real-collab-02", "round": 1, "verdict": "reject"}
+{"ts": "2026-12-27T19:56:52+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-007", "sender": "checker", "receiver": "writer", "msg_type": "REVIEW_RESULT", "subject": "审核意见（第1轮）：请修订", "in_reply_to": "M-006", "chars": 747}
+{"ts": "2026-12-27T19:56:53+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-007", "sender": "checker", "receiver": "writer", "msg_type": "REVIEW_RESULT"}
+{"ts": "2026-12-27T19:56:53+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "writer_revise", "agent": "writer", "msg_id": "M-007"}
+{"ts": "2026-12-27T19:57:09+08:00", "event": "AGENT_REPLY", "run_id": "7c62cd71-effb-4e92-be4d-1a635ffd6e31", "msg_id": "M-007", "sender": "writer", "receiver": "checker", "reply_chars": 674, "model": "deepseek-flash", "duration_ms": 16629}
+{"ts": "2026-12-27T19:57:09+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "writer_revise", "agent": "writer", "msg_id": "M-007", "model": "deepseek-flash", "duration_ms": 16629}
+{"ts": "2026-12-27T19:57:09+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-008", "sender": "writer", "receiver": "checker", "msg_type": "DRAFT_HANDOFF", "subject": "修订稿提交复审（第1轮）", "in_reply_to": "M-007", "chars": 680}
+{"ts": "2026-12-27T19:57:09+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-008", "sender": "writer", "receiver": "checker", "msg_type": "DRAFT_HANDOFF"}
+{"ts": "2026-12-27T19:57:09+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "checker_recheck", "agent": "checker", "msg_id": "M-008"}
+{"ts": "2026-12-27T19:57:14+08:00", "event": "AGENT_REPLY", "run_id": "a0c0b304-fb7f-499d-8057-12292c8c1791", "msg_id": "M-008", "sender": "checker", "receiver": "writer", "reply_chars": 375, "model": "deepseek-flash", "duration_ms": 4894}
+{"ts": "2026-12-27T19:57:14+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "checker_recheck", "agent": "checker", "msg_id": "M-008", "model": "deepseek-flash", "duration_ms": 4894}
+{"ts": "2026-12-27T19:57:14+08:00", "event": "MESSAGE_SENT", "run_id": "real-collab-02", "msg_id": "M-009", "sender": "checker", "receiver": "manager", "msg_type": "REVIEW_RESULT", "subject": "终审结论与成稿，请汇总交付", "in_reply_to": "M-008", "chars": 1065}
+{"ts": "2026-12-27T19:57:14+08:00", "event": "MESSAGE_RECEIVED", "run_id": "real-collab-02", "msg_id": "M-009", "sender": "checker", "receiver": "manager", "msg_type": "REVIEW_RESULT"}
+{"ts": "2026-12-27T19:57:14+08:00", "event": "AGENT_START", "run_id": "real-collab-02", "step": "manager_final", "agent": "manager", "msg_id": "M-009"}
+{"ts": "2026-12-27T19:57:19+08:00", "event": "AGENT_REPLY", "run_id": "abfbaed9-d759-4987-a247-fa7974724a9a", "msg_id": "M-009", "sender": "manager", "receiver": "checker", "reply_chars": 793, "model": "deepseek-flash", "duration_ms": 5330}
+{"ts": "2026-12-27T19:57:19+08:00", "event": "AGENT_END", "run_id": "real-collab-02", "step": "manager_final", "agent": "manager", "msg_id": "M-009", "model": "deepseek-flash", "duration_ms": 5330}
+{"ts": "2026-12-27T19:57:19+08:00", "event": "WORKFLOW_END", "run_id": "real-collab-02", "verdict": "reject", "revisions": 1, "steps": 9}

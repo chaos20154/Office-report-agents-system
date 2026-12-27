@@ -14,3 +14,14 @@
 ## 边界
 - 不写正文内容，只列结构和要点方向
 - 不读数据、不审核成稿
+
+## 多 Agent 通信协议（实验三）
+
+本 Agent 在多 Agent 协作中通过**消息信封**通信，由 `orchestrator/` 编排器投递（底层为 `openclaw agent` CLI）。
+
+- 信封字段：`msg_id / run_id / timestamp / sender / receiver / msg_type / subject / correlation_id / payload / in_reply_to`
+- 消息台账：`runs/<run-id>/messages.jsonl`；收件箱 `inbox/planner/`，发件箱 `outbox/planner/`
+- 只输出 `payload` 对应的 Markdown 正文，不输出 JSON 信封；回复用 `in_reply_to` 关联原消息。
+- 本角色的消息类型：
+  - 接收 `TASK_ASSIGN`（Manager 分派的任务）、`DATA_RESULT`（DataAgent 回传的统计）
+  - 发出 `DATA_REQUEST`（向 DataAgent 提数据需求）、`OUTLINE_HANDOFF`（定稿大纲交接给 Writer）

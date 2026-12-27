@@ -1,0 +1,30 @@
+run01（real-collab-01）Checker 复审（checker_recheck / M-008）失败时，openclaw CLI 退出码 1，
+STDERR 为空，错误位于 STDOUT 的 JSON 中。以下为实际返回的关键字段摘录（原样保留）：
+
+"replayInvalid": true,
+"livenessState": "paused",
+"timeoutPhase": "provider",
+"providerStarted": true,
+"error": {
+  "kind": "incomplete_turn",
+  "message": "Request timed out before a response was generated. Please try again, or increase `agents.defaults.timeoutSeconds` in your config.",
+  "fallbackSafe": false
+},
+"toolSummary": {
+  "calls": 76,
+  "tools": ["exec", "ls", "read", "sessions_history", "sessions_search", "write"],
+  "failures": 7,
+  "unresolvedError": { "toolName": "write" }
+},
+"terminalReply": { "disposition": "empty" },
+"sourceReplyDeliveryState": "missing"
+
+触发背景：
+- Checker（deepseek-v4-pro）在复审环节被允许使用默认 full 工具集，连续发起 76 次工具调用
+  （读取工作区文件、搜索/读取历史会话、尝试 write），其中 7 次失败；
+- 同轮 Writer 修订稿长达 7115 字符，Planner 定稿大纲 8099 字符，上下文持续膨胀；
+- 最终 provider 侧在生成回复前超时（incomplete_turn），CLI 以退出码 1 结束。
+
+修复：见 docs/debug-report.md 第 2.1 节（数据内联、工具最小化、篇幅约束、thinking off、
+瞬时错误重试、尾步降级）。修复后 real-collab-02 各步 5-17 秒完成，无工具失控；
+real-collab-03 进一步修正了“Writer 只写一章 vs Checker 按全大纲审核”的范围不一致问题。

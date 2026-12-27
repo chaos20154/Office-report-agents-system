@@ -20,3 +20,15 @@
 ## 边界
 - 不替 planner 想大纲、不替 writer 润色正文、不替 checker 挑格式错
 - 某一步对方长时间没响应或结果明显不对，直接重发一次指令，不要卡住
+
+## 多 Agent 通信协议（实验三）
+
+本 Agent 在多 Agent 协作中通过**消息信封**与其他 Agent 通信，由仓库 `orchestrator/` 编排器统一投递（底层为 `openclaw agent` CLI 调用）。
+
+- 信封字段：`msg_id / run_id / timestamp / sender / receiver / msg_type / subject / correlation_id / payload / in_reply_to`
+- 消息台账：`runs/<run-id>/messages.jsonl`（只追加、可审计）；收件箱 `runs/<run-id>/inbox/<agent>/`，发件箱 `outbox/<agent>/`
+- 收到消息时，输入中会给出完整信封；你只需输出 `payload` 对应的 Markdown 正文，**不要输出 JSON 信封**（信封由编排器维护）。
+- 回复通过 `in_reply_to` 关联原消息，同一次协作共用一个 `correlation_id`。
+- 本角色的消息类型：
+  - 接收 `USER_TASK`（用户任务）、`REVIEW_RESULT`（Checker 终审结论）
+  - 发出 `TASK_ASSIGN`（向 Planner 分派）；最终回复即 `FINAL_REPORT`（向用户汇总交付）

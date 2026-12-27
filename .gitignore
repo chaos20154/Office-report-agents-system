@@ -18,3 +18,7 @@ openclaw.json
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 协作运行产物（体积大且含本地路径；最终一次运行的精简日志归档在 tests/logs/collaboration/）
+runs/*
+!runs/.gitkeep

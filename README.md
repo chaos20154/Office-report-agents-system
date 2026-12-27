@@ -1,6 +1,6 @@
 # 基于 OpenClaw 的多 AI Agent 智能办公协作系统
 
-软件体系结构研究生实验（实验二：单 Agent 开发）交付仓库。
+软件体系结构研究生实验交付仓库，覆盖**实验二：单 Agent 开发**与**实验三：多 Agent 协作**。
 
 ## 1. 系统简介
 
@@ -36,7 +36,7 @@ ManagerAgent（拆解任务）
    └──► CheckerAgent（md-lint 机器检查 + 内容审核）
 ```
 
-> 说明：Manager 到其余 Agent 的自动派发（subagents 路由）属于实验三“多 Agent 协作”内容；实验二阶段各 Agent 独立测试，Writer 的上游输入由测试用例手动提供。
+> 实验二阶段各 Agent 独立测试，Writer 的上游输入由测试用例手动提供；**实验三**通过 `orchestrator/` 消息总线把 5 个 Agent 串联为自动协作流程，见 [第 5.4 节](#54-多-agent-协作流程实验三)。
 
 ## 3. 目录结构
 
@@ -57,7 +57,14 @@ office-report-agents/
 │   ├── run-agent-tests.ps1  # Agent 对话用例一键回归（CLI）
 │   ├── test-cases.md        # 测试用例总表
 │   └── logs/                # 全部运行日志（含输入、输出、耗时、结论）
-└── docs/screenshots/        # 配置截图、UI 对话截图
+├── orchestrator/           # 实验三：消息总线 + 协作工作流编排器（Python 标准库）
+├── runs/                   # 实验三每次协作运行的本地产物（.gitignore 排除，归档见 tests/logs/collaboration）
+└── docs/
+    ├── screenshots/         # 配置截图、UI 对话截图
+    ├── communication-protocol.md  # 多 Agent 通信协议说明
+    ├── sequence-diagram.md  # 协作时序图（Mermaid，GitHub 可渲染）
+    ├── debug-report.md      # 调试报告（问题、解决方法、优化措施）
+    └── debug-evidence/      # 调试报告引用的真实错误证据
 ```
 
 ## 4. 运行环境
@@ -87,6 +94,33 @@ pwsh -File tests/run-agent-tests.ps1 -Force
 ### 5.3 在网页 UI 中手动测试
 
 浏览器打开 `http://127.0.0.1:18789/`，在 Agent 切换器中选择对应角色，粘贴 `tests/prompts/` 下的提示词。
+
+### 5.4 多 Agent 协作流程（实验三）
+
+```powershell
+# 离线演练：不调用大模型，验证通信链路、审核驳回-修订循环与日志生成
+python -m orchestrator --mock
+python -m orchestrator --mock --mock-reject-once
+
+# 真实协作：manager→planner→data-agent→planner→writer→checker→manager
+# 需 Gateway 运行且 DeepSeek 余额充足；产物在 runs/<run-id>/
+python -m orchestrator --run-id real-collab-01
+```
+
+每次运行生成：`messages.jsonl`（全部消息台账）、`events.jsonl`（通信事件）、`inbox/`+`outbox/`（收发件箱）、`collaboration-log.md`（完整对话日志）、`collaboration-log.csv`、`summary.json`、`final-report.md`。协议与时序见 [`docs/communication-protocol.md`](docs/communication-protocol.md)、[`docs/sequence-diagram.md`](docs/sequence-diagram.md)。
+
+**已归档的真实运行日志**：[`tests/logs/collaboration/`](tests/logs/collaboration/)
+- `real-collab-04-pass/`：7 次交接、初审通过的主流程（含每封消息的收发记录、提示词与 CLI 原始返回）；
+- `real-collab-02-revision-loop/`：驳回 → 修订 → 复审的循环示例。
+
+**实验三交付物对照**：
+
+| 要求 | 交付位置 |
+|---|---|
+| 多 Agent 通信代码（5 个 Agent 增加通信功能） | `orchestrator/`（消息总线、CLI 封装、工作流、日志渲染）+ 5 份 `agents/*/AGENTS.md` 的"多 Agent 通信协议"章节 |
+| 完整协作流程日志（所有消息发送/接收记录） | `tests/logs/collaboration/real-collab-04-pass/collaboration-log.md` 与 `messages.jsonl`、`inbox/`、`outbox/` |
+| 多 Agent 协作时序图 | `docs/sequence-diagram.md`（Mermaid，GitHub 直接渲染；另附 `.mmd` 源文件） |
+| 调试报告（问题、解决、优化） | `docs/debug-report.md`（超时现场证据见 `docs/debug-evidence/`） |
 
 ## 6. 测试结论
 

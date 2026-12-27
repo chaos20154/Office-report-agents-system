@@ -1,0 +1,14 @@
+{
+  "msg_id": "M-002",
+  "run_id": "real-collab-04",
+  "timestamp": "2026-12-27T19:59:49+08:00",
+  "sender": "manager",
+  "receiver": "planner",
+  "msg_type": "TASK_ASSIGN",
+  "subject": "经理分派：产出汇报大纲与数据需求",
+  "correlation_id": "real-collab-04",
+  "payload": "本季度工作汇报需求理解：基于 `tests/data/project-progress.csv` 生成季度工作汇报，采用“任务拆解 → 大纲 → 数据统计 → 撰稿 → 审核 → 汇总”六步协作流程，最终交付一份完整 Markdown 汇报。\n\n**任务拆解与分派计划**\n\n| 序号 | 环节 | 负责 Agent | 具体任务 | 产出 |\n|---|---|---|---|---|\n| 1 | 任务拆解 | Manager | 明确主题、范围、流程与验收标准 | 需求复述 + 分派计划 |\n| 2 | 大纲 | planner | 规划章节结构、每节要点、所需数据项 | 章节大纲 + 数据需求清单 |\n| 3 | 数据统计 | data-agent | 读取 CSV，按大纲整理指标与汇总表 | 结构化数据表格 |\n| 4 | 撰稿 | writer | 依据大纲与数据表写完整汇报 | Markdown 汇报初稿 |\n| 5 | 审核 | checker | 核对格式、逻辑一致性、数据与大纲匹配度 | 通过 / 需修改意见 |\n| 6 | 汇总 | Manager | 驳回时转交 writer 重写（≤2 轮），通过后定稿 | 最终版季度汇报 |\n\n**流转与约束**\n\n- 严格串行接力，每步拿到结果再交下一步；checker 打回时由我把修改意见转给 writer 重写，最多两轮。\n- 数据只采用 CSV 实际内容，不估算、不补全；所有数字可追溯至 `tests/data/project-progress.csv`。\n- 任一环节长时间无响应或结果明显偏离，由我重发一次指令，不卡流程。\n- 最终由我向用户完整呈现汇报，并附过程说明（实际参与的 Agent 与轮次）。",
+  "in_reply_to": "M-001",
+  "artifacts": [],
+  "status": "sent"
+}

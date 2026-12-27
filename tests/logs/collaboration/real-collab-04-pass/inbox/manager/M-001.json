@@ -1,0 +1,14 @@
+{
+  "msg_id": "M-001",
+  "run_id": "real-collab-04",
+  "timestamp": "2026-12-27T19:59:33+08:00",
+  "sender": "user",
+  "receiver": "manager",
+  "msg_type": "USER_TASK",
+  "subject": "用户下达季度汇报任务",
+  "correlation_id": "real-collab-04",
+  "payload": "请基于 tests/data/project-progress.csv 生成本季度工作汇报，按“任务拆解 → 大纲 → 数据统计 → 撰稿 → 审核 → 汇总”的协作流程完成。",
+  "in_reply_to": null,
+  "artifacts": [],
+  "status": "sent"
+}

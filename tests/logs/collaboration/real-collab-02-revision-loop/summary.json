@@ -1,0 +1,109 @@
+{
+  "run_id": "real-collab-02",
+  "finished_at": "2026-12-27T19:57:19+08:00",
+  "mode": "real",
+  "verdict": "reject",
+  "revisions": 1,
+  "steps": [
+    {
+      "step": "manager_intake",
+      "msg_id": "M-001",
+      "from": "user",
+      "to": "manager",
+      "type": "USER_TASK",
+      "subject": "用户下达季度汇报任务",
+      "model": "deepseek-flash",
+      "duration_ms": 5650,
+      "reply_chars": 571
+    },
+    {
+      "step": "planner_outline",
+      "msg_id": "M-002",
+      "from": "manager",
+      "to": "planner",
+      "type": "TASK_ASSIGN",
+      "subject": "经理分派：产出汇报大纲与数据需求",
+      "model": "deepseek-flash",
+      "duration_ms": 5536,
+      "reply_chars": 503
+    },
+    {
+      "step": "data_request",
+      "msg_id": "M-003",
+      "from": "planner",
+      "to": "data-agent",
+      "type": "DATA_REQUEST",
+      "subject": "规划师请求项目进度统计数据",
+      "model": "deepseek-flash",
+      "duration_ms": 5069,
+      "reply_chars": 593
+    },
+    {
+      "step": "planner_final",
+      "msg_id": "M-004",
+      "from": "data-agent",
+      "to": "planner",
+      "type": "DATA_RESULT",
+      "subject": "数据结果回传：请结合数据定稿大纲",
+      "model": "deepseek-flash",
+      "duration_ms": 5536,
+      "reply_chars": 756
+    },
+    {
+      "step": "writer_draft",
+      "msg_id": "M-005",
+      "from": "planner",
+      "to": "writer",
+      "type": "OUTLINE_HANDOFF",
+      "subject": "大纲与数据交接：撰写重点工作成果",
+      "model": "deepseek-flash",
+      "duration_ms": 4829,
+      "reply_chars": 264
+    },
+    {
+      "step": "checker_review",
+      "msg_id": "M-006",
+      "from": "writer",
+      "to": "checker",
+      "type": "DRAFT_HANDOFF",
+      "subject": "初稿提交审核",
+      "model": "deepseek-flash",
+      "duration_ms": 5692,
+      "reply_chars": 469
+    },
+    {
+      "step": "writer_revise",
+      "msg_id": "M-007",
+      "from": "checker",
+      "to": "writer",
+      "type": "REVIEW_RESULT",
+      "subject": "审核意见（第1轮）：请修订",
+      "model": "deepseek-flash",
+      "duration_ms": 16629,
+      "reply_chars": 674
+    },
+    {
+      "step": "checker_recheck",
+      "msg_id": "M-008",
+      "from": "writer",
+      "to": "checker",
+      "type": "DRAFT_HANDOFF",
+      "subject": "修订稿提交复审（第1轮）",
+      "model": "deepseek-flash",
+      "duration_ms": 4894,
+      "reply_chars": 375
+    },
+    {
+      "step": "manager_final",
+      "msg_id": "M-009",
+      "from": "checker",
+      "to": "manager",
+      "type": "REVIEW_RESULT",
+      "subject": "终审结论与成稿，请汇总交付",
+      "model": "deepseek-flash",
+      "duration_ms": 5330,
+      "reply_chars": 793
+    }
+  ],
+  "final_report": "**协作过程**：本流程依次经过 planner 出大纲、data-agent 整理数据、writer 撰写正文、checker 审核；最终审核未通过，原因在于原稿未提供第三、四章正文。下面给出 checker 返回的修订稿原样交付，未自行补充内容。\n\n---\n\n# 本季度工作汇报（修订稿）\n\n本季度围绕 5 个项目推进工作，其中 2 项已完成，完成率 40%；5 个项目分别由张三、李四、孙七、王五、赵六五位负责人推进。\n\n## 一、总体概况\n\n本季度共跟踪 5 个项目，负责人为张三、李四、孙七、王五、赵六。按状态划分：已完成 2 项，进行中 3 项，未开始 0 项。已完成的项目为课程PPT制作（李四，100%）与实验室值班（孙七，100%），其余由张三、王五、赵六负责的项目处于进行中状态。\n\n## 二、重点工作成果\n\n本季度跟踪的 5 个项目中，有 2 项已完成，完成率为 40%（2/5），具体如下：\n\n| 项目名称 | 负责人 | 状态 | 完成度 |\n|---|---|---|---:|\n| 课程PPT制作 | 李四 | 已完成 | 100% |\n| 实验室值班 | 孙七 | 已完成 | 100% |\n\n**成果亮点**：上述两项成果共同支撑本季度 40% 的完成率。\n\n## 三、存在问题\n\n具体问题描述待补充。已完成 2 项，进行中 3 项，项目推进节奏总体符合预期。\n\n## 四、下一步措施\n\n具体措施待补充。建议优先跟进 3 项进行中项目，确保责任落实到张三、王五、赵六三位负责人。\n\n## 五、下一步计划\n\n按既有排期推进 3 项进行中项目，保持已完成项目的成果质量。\n\n---\n\n**待补充说明**：第三章“存在问题”与第四章“下一步措施”的具体正文未在原稿中出现，checker 未自行编造，仅保留“待补充”占位；待你提供这两章正文后可立即替换定稿。"
+}

@@ -16,3 +16,14 @@
 
 ## 边界
 - 不改稿，只提意见——改稿是 writer 的事
+
+## 多 Agent 通信协议（实验三）
+
+本 Agent 在多 Agent 协作中通过**消息信封**通信，由 `orchestrator/` 编排器投递（底层为 `openclaw agent` CLI）。
+
+- 信封字段：`msg_id / run_id / timestamp / sender / receiver / msg_type / subject / correlation_id / payload / in_reply_to`
+- 消息台账：`runs/<run-id>/messages.jsonl`；收件箱 `inbox/checker/`，发件箱 `outbox/checker/`
+- 只输出审核意见 Markdown，不输出 JSON 信封；**第一行必须是** `审核结果：通过` 或 `审核结果：需修改`，编排器据此判定是否进入修订循环。
+- 本角色的消息类型：
+  - 接收 `DRAFT_HANDOFF`（Writer 的初稿/修订稿，附大纲与数据）
+  - 发出 `REVIEW_RESULT`（审核结论与逐条意见；通过后转交 Manager 汇总）
