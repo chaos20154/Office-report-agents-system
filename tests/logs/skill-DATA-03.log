@@ -1,0 +1,10 @@
+============================================================
+用例编号: DATA-03
+测试目的: 异常输入：文件不存在，应报错并退出1
+执行时间: 2026-12-27 18:30:05
+执行命令: python "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\agents\data-agent\skills\csv-summary\csv_summary.py" "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\not-exist.csv"
+Python 版本: Python 3.13.16
+预期退出码: 1    实际退出码: 1
+测试结论: PASS
+============================================================
+ERROR: 文件读不到或编码无法识别: C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\not-exist.csv

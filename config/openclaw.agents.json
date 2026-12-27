@@ -1,0 +1,59 @@
+{
+  "_comment": "脱敏后的多Agent注册配置片段（来自 ~/.openclaw/openclaw.json）。密钥、gateway token 已移除；workspace 路径已相对化。",
+  "agents": {
+    "ownership": "explicit",
+    "defaults": {
+      "model": "deepseek/deepseek-v4-pro@deepseek:setup-fa754dbd-9c3a-4129-a6c2-0dc3fc2c8a93",
+      "systemAgent": {
+        "agentId": "main"
+      }
+    },
+    "entries": {
+      "manager": {
+        "name": "manager",
+        "model": "deepseek/deepseek-flash",
+        "workspace": "~/.openclaw/agents/manager/workspace",
+        "agentDir": "~/.openclaw/agents/manager/agent",
+        "identity": {
+          "name": "manager"
+        }
+      },
+      "planner": {
+        "name": "planner",
+        "model": "deepseek/deepseek-flash",
+        "workspace": "~/.openclaw/agents/planner/workspace",
+        "agentDir": "~/.openclaw/agents/planner/agent",
+        "identity": {
+          "name": "planner"
+        }
+      },
+      "data-agent": {
+        "name": "data-agent",
+        "model": "deepseek/deepseek-flash",
+        "workspace": "~/.openclaw/agents/data-agent/workspace",
+        "agentDir": "~/.openclaw/agents/data-agent/agent",
+        "identity": {
+          "name": "data-agent"
+        }
+      },
+      "writer": {
+        "name": "writer",
+        "model": "deepseek/deepseek-flash",
+        "workspace": "~/.openclaw/agents/writer/workspace",
+        "agentDir": "~/.openclaw/agents/writer/agent",
+        "identity": {
+          "name": "writer"
+        }
+      },
+      "checker": {
+        "name": "checker",
+        "model": "deepseek/deepseek-v4-pro",
+        "workspace": "~/.openclaw/agents/checker/workspace",
+        "agentDir": "~/.openclaw/agents/checker/agent",
+        "identity": {
+          "name": "checker"
+        }
+      }
+    }
+  }
+}

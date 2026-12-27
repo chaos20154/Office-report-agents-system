@@ -1,0 +1,405 @@
+{
+  "runId": "f1f884c7-650c-4043-bbe5-f7d106c4c1ff",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "审核结果：通过\n\n已按清单逐条核验：\n\n1. **完整性**：大纲要求的四章（一、工作概述／二、重点工作成果／三、存在问题／四、下一步计划）全部齐备，顺序正确，无整章缺失。\n2. **数据一致性**：表中\"60%\"\"100%\"与 `project-progress.csv`（60、100）及 writer 给定数据一致，无凭空数字。\n3. **格式规范**：md-lint 通过——标题层级正常、表格闭合、无 TODO 残留、无乱码或半截句子。\n4. **可读性**：开头有概述（\"本季度……整体进度符合预期\"），结尾有\"下一步计划\"两条，结构完整。\n\n成稿干净、数字可溯源、章节齐全，可交付。",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 121000,
+      "agentMeta": {
+        "sessionId": "45c07514-5efc-4f47-99d9-c253733cd39f",
+        "sessionFile": "agent:checker:test-checker-01",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "contextTokens": 1000000,
+        "contextTokensSource": "resolved-v1",
+        "agentHarnessId": "openclaw",
+        "credentialSource": {
+          "kind": "profile"
+        },
+        "usage": {
+          "usageReport": {
+            "state": "available"
+          },
+          "input": 20612,
+          "output": 9609,
+          "cacheRead": 226688,
+          "cacheWrite": 0,
+          "reasoningTokens": 6672,
+          "total": 256909,
+          "cost": {
+            "total": 0.018147794000000002
+          }
+        },
+        "lastCallUsage": {
+          "input": 121,
+          "output": 475,
+          "cacheRead": 29056,
+          "cacheWrite": 0,
+          "cacheTelemetry": {
+            "state": "available"
+          },
+          "cost": {
+            "total": 0.000571213
+          },
+          "contextUsage": {
+            "state": "available",
+            "promptTokens": 29177,
+            "totalTokens": 29652
+          },
+          "usageReport": {
+            "state": "available"
+          },
+          "reasoningTokens": 302,
+          "total": 29652
+        },
+        "promptTokens": 29177,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1798369122988,
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 15884,
+          "contextTokenBudget": 1000000,
+          "promptBudgetBeforeReserve": 980000,
+          "reserveTokens": 20000,
+          "effectiveReserveTokens": 20000,
+          "remainingPromptBudgetTokens": 964116,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 0,
+          "unwindowedMessageCount": 0,
+          "sessionId": "45c07514-5efc-4f47-99d9-c253733cd39f"
+        },
+        "codeModeEngaged": true,
+        "assistantTurns": 13,
+        "bridgeCalls": {
+          "search": 0,
+          "describe": 0,
+          "call": 23
+        },
+        "costUsd": 0.018147794000000002,
+        "terminalReceipt": {
+          "runId": "f1f884c7-650c-4043-bbe5-f7d106c4c1ff",
+          "sessionId": "45c07514-5efc-4f47-99d9-c253733cd39f",
+          "turnId": "f1f884c7-650c-4043-bbe5-f7d106c4c1ff",
+          "requested": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "effective": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "responseModel": "deepseek-v4-pro"
+          },
+          "successfulToolNames": [
+            "read",
+            "exec",
+            "ls"
+          ],
+          "rerouted": false,
+          "terminalDisposition": "visible"
+        }
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1798369122869,
+        "sessionId": "45c07514-5efc-4f47-99d9-c253733cd39f",
+        "sessionKey": "agent:checker:test-checker-01",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "workspaceDir": "C:\\Users\\20154\\.openclaw\\agents\\checker\\workspace",
+        "bootstrapMaxChars": 20000,
+        "bootstrapTotalMaxChars": 60000,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "off",
+          "sandboxed": false
+        },
+        "systemPrompt": {
+          "chars": 38803,
+          "hash": "c5c80bfe1bee8c82a298e33278763afcf15a0de19afd621328ceaf85fa63e8cb",
+          "projectContextChars": 5029,
+          "nonProjectContextChars": 33774
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\checker\\workspace\\AGENTS.md",
+            "missing": false,
+            "rawChars": 394,
+            "injectedChars": 394,
+            "truncated": false
+          },
+          {
+            "name": "SOUL.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\checker\\workspace\\SOUL.md",
+            "missing": false,
+            "rawChars": 1526,
+            "injectedChars": 1526,
+            "truncated": false
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\checker\\workspace\\IDENTITY.md",
+            "missing": false,
+            "rawChars": 1453,
+            "injectedChars": 1453,
+            "truncated": false
+          },
+          {
+            "name": "USER.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\checker\\workspace\\USER.md",
+            "missing": false,
+            "rawChars": 1136,
+            "injectedChars": 1136,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 11391,
+          "hash": "4a2724f66872393bbad632ae9c32fd3e57d79efe7512d07c1d05055873ae6bc0",
+          "entries": [
+            {
+              "name": "automate",
+              "blockChars": 179
+            },
+            {
+              "name": "autopilot",
+              "blockChars": 233
+            },
+            {
+              "name": "browser-automation",
+              "blockChars": 324
+            },
+            {
+              "name": "canvas",
+              "blockChars": 928
+            },
+            {
+              "name": "clawhub",
+              "blockChars": 301
+            },
+            {
+              "name": "control-ui",
+              "blockChars": 341
+            },
+            {
+              "name": "create-hook",
+              "blockChars": 275
+            },
+            {
+              "name": "create-rule",
+              "blockChars": 373
+            },
+            {
+              "name": "create-skill",
+              "blockChars": 237
+            },
+            {
+              "name": "diagram-maker",
+              "blockChars": 267
+            },
+            {
+              "name": "healthcheck",
+              "blockChars": 279
+            },
+            {
+              "name": "loop",
+              "blockChars": 223
+            },
+            {
+              "name": "md-lint",
+              "blockChars": 250
+            },
+            {
+              "name": "meme-maker",
+              "blockChars": 252
+            },
+            {
+              "name": "new-repo",
+              "blockChars": 395
+            },
+            {
+              "name": "node-connect",
+              "blockChars": 336
+            },
+            {
+              "name": "node-inspect-debugger",
+              "blockChars": 278
+            },
+            {
+              "name": "notion",
+              "blockChars": 273
+            },
+            {
+              "name": "origin",
+              "blockChars": 401
+            },
+            {
+              "name": "python-debugpy",
+              "blockChars": 266
+            },
+            {
+              "name": "review-bugbot",
+              "blockChars": 187
+            },
+            {
+              "name": "review-security",
+              "blockChars": 200
+            },
+            {
+              "name": "sdk",
+              "blockChars": 1025
+            },
+            {
+              "name": "share",
+              "blockChars": 428
+            },
+            {
+              "name": "skill-creator",
+              "blockChars": 285
+            },
+            {
+              "name": "spike",
+              "blockChars": 252
+            },
+            {
+              "name": "split-to-prs",
+              "blockChars": 260
+            },
+            {
+              "name": "statusline",
+              "blockChars": 341
+            },
+            {
+              "name": "update-cli-config",
+              "blockChars": 416
+            },
+            {
+              "name": "update-cursor-settings",
+              "blockChars": 386
+            },
+            {
+              "name": "visualize",
+              "blockChars": 446
+            },
+            {
+              "name": "weather",
+              "blockChars": 290
+            }
+          ]
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 4476,
+          "entries": [
+            {
+              "name": "exec",
+              "summaryChars": 2583,
+              "summaryHash": "2010000d2911a453b7cac2d7709af3f86bb45bcab847fda88c8a416e97f72014",
+              "schemaChars": 882,
+              "schemaHash": "40e8d0944637b9032403444f67ffeebb54e30f396f5ae11e709020e09d6c1bb8",
+              "propertiesCount": 4
+            },
+            {
+              "name": "wait",
+              "summaryChars": 275,
+              "summaryHash": "2db377c550f3038694010055b3232c0482f26cecae07a669ab52b72d3915212b",
+              "schemaChars": 187,
+              "schemaHash": "5e934a73950ea21b1575e4017178c859b51c1091b0d666b7d05308f3dffadb8e",
+              "propertiesCount": 1
+            },
+            {
+              "name": "message",
+              "summaryChars": 64,
+              "summaryHash": "c76c94110d6313f5f35415528841472d4003682533cb3a07c48a9001bb63baae",
+              "schemaChars": 2672,
+              "schemaHash": "2cb7ed6a5cfb23b1991b0f9f2dd46b14e1cf9160ebf23e86d6f3eadcf4acdde1",
+              "propertiesCount": 31
+            },
+            {
+              "name": "openclaw",
+              "summaryChars": 456,
+              "summaryHash": "45212b5ccc76e78f8dc05e9a9d90d721c53f16f18ee08a23a5868020bbe24f6d",
+              "schemaChars": 196,
+              "schemaHash": "9956b2b6fde1ca6ca3d035b66217a09c717a6503aa4e59a2ce184dbf67849bd3",
+              "propertiesCount": 2
+            },
+            {
+              "name": "sessions_yield",
+              "summaryChars": 408,
+              "summaryHash": "470a8575514ff51a8f6eec8abb2a40c7f87f58bf706c1198728a0168c73e5e22",
+              "schemaChars": 539,
+              "schemaHash": "a5313700805e438f5ff8096b2d6074432400b6bf8ef9d1e5728a825869930de1",
+              "propertiesCount": 3
+            }
+          ]
+        },
+        "currentTurn": {
+          "promptChars": 167,
+          "runtimeContextChars": 768,
+          "modelOnlyPromptChars": 0
+        }
+      },
+      "finalPromptText": "请读取文件 C:\\Users\\20154\\DoubaoWork\\chats\\2026-11-05\\new-chat\\office-report-agents\\tests\\data\\report-good.md ，按你的检查清单（完整性、数据一致性、格式规范、可读性）审核，输出“审核结果：通过”或“审核结果：需修改”，并给出具体意见。",
+      "finalAssistantVisibleText": "审核结果：通过\n\n已按清单逐条核验：\n\n1. **完整性**：大纲要求的四章（一、工作概述／二、重点工作成果／三、存在问题／四、下一步计划）全部齐备，顺序正确，无整章缺失。\n2. **数据一致性**：表中\"60%\"\"100%\"与 `project-progress.csv`（60、100）及 writer 给定数据一致，无凭空数字。\n3. **格式规范**：md-lint 通过——标题层级正常、表格闭合、无 TODO 残留、无乱码或半截句子。\n4. **可读性**：开头有概述（\"本季度……整体进度符合预期\"），结尾有\"下一步计划\"两条，结构完整。\n\n成稿干净、数字可溯源、章节齐全，可交付。",
+      "finalAssistantRawText": "审核结果：通过\n\n已按清单逐条核验：\n\n1. **完整性**：大纲要求的四章（一、工作概述／二、重点工作成果／三、存在问题／四、下一步计划）全部齐备，顺序正确，无整章缺失。\n2. **数据一致性**：表中\"60%\"\"100%\"与 `project-progress.csv`（60、100）及 writer 给定数据一致，无凭空数字。\n3. **格式规范**：md-lint 通过——标题层级正常、表格闭合、无 TODO 残留、无乱码或半截句子。\n4. **可读性**：开头有概述（\"本季度……整体进度符合预期\"），结尾有\"下一步计划\"两条，结构完整。\n\n成稿干净、数字可溯源、章节齐全，可交付。",
+      "replayInvalid": true,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "executionTrace": {
+        "winnerProvider": "deepseek",
+        "winnerModel": "deepseek-v4-pro",
+        "attempts": [
+          {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "authMode": "auth-profile",
+        "thinking": "high"
+      },
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      },
+      "toolSummary": {
+        "calls": 37,
+        "tools": [
+          "read",
+          "exec",
+          "ls"
+        ],
+        "failures": 2
+      },
+      "finalAssistantMessageRawText": "审核结果：通过\n\n已按清单逐条核验：\n\n1. **完整性**：大纲要求的四章（一、工作概述／二、重点工作成果／三、存在问题／四、下一步计划）全部齐备，顺序正确，无整章缺失。\n2. **数据一致性**：表中\"60%\"\"100%\"与 `project-progress.csv`（60、100）及 writer 给定数据一致，无凭空数字。\n3. **格式规范**：md-lint 通过——标题层级正常、表格闭合、无 TODO 残留、无乱码或半截句子。\n4. **可读性**：开头有概述（\"本季度……整体进度符合预期\"），结尾有\"下一步计划\"两条，结构完整。\n\n成稿干净、数字可溯源、章节齐全，可交付。",
+      "terminalReply": {
+        "disposition": "visible",
+        "text": "审核结果：通过\n\n已按清单逐条核验：\n\n1. **完整性**：大纲要求的四章（一、工作概述／二、重点工作成果／三、存在问题／四、下一步计划）全部齐备，顺序正确，无整章缺失。\n2. **数据一致性**：表中\"60%\"\"100%\"与 `project-progress.csv`（60、100）及 writer 给定数据一致，无凭空数字。\n3. **格式规范**：md-lint 通过——标题层级正常、表格闭合、无 TODO 残留、无乱码或半截句子。\n4. **可读性**：开头有概述（\"本季度……整体进度符合预期\"），结尾有\"下一步计划\"两条，结构完整。\n\n成稿干净、数字可溯源、章节齐全，可交付。"
+      }
+    },
+    "sourceReplyDeliveryState": "missing"
+  }
+}

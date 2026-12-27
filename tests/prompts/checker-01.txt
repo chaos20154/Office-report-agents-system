@@ -1,0 +1,1 @@
+请读取文件 C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\report-good.md ，按你的检查清单（完整性、数据一致性、格式规范、可读性）审核，输出“审核结果：通过”或“审核结果：需修改”，并给出具体意见。

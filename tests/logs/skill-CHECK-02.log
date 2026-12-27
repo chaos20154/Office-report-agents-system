@@ -1,0 +1,14 @@
+============================================================
+用例编号: CHECK-02
+测试目的: 问题汇报：跳级标题/表格列数不一致/TODO
+执行时间: 2026-12-27 18:30:05
+执行命令: python "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\agents\checker\skills\md-lint\md_lint.py" "C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\report-bad.md"
+Python 版本: Python 3.13.16
+预期退出码: 1    实际退出码: 1
+测试结论: PASS
+============================================================
+发现 4 个格式问题:
+ - 第3行: 标题跳级 (H1 -> H4): #### 跳级标题
+ - 第6行: 表格列数不一致 (1 vs 2): |---|
+ - 第7行: 表格列数不一致 (3 vs 2): | 课程PPT | 已完成 | 100% |
+ - 第9行: 发现未完成占位: TODO: 待补充下一步计划

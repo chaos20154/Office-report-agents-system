@@ -1,0 +1,2 @@
+请使用 csv-summary 技能读取下面这个 CSV 文件，把统计结果整理成 Markdown 表格输出，不要编造数字：
+C:\Users\20154\DoubaoWork\chats\2026-11-05\new-chat\office-report-agents\tests\data\project-progress.csv
