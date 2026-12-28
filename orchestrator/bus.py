@@ -61,11 +61,18 @@ class MessageBus:
         self.messages_path = self.run_dir / "messages.jsonl"
         self.events_path = self.run_dir / "events.jsonl"
 
+        # 事件监听器（如实时中文进度面板）；监听器异常不得影响主流程
+        self._listeners: list = []
+
         # 断点续跑：若台账已存在，从现有消息数继续编号
         self._seq = 0
         if self.messages_path.exists():
             with self.messages_path.open("r", encoding="utf-8") as fh:
                 self._seq = sum(1 for line in fh if line.strip())
+
+    def subscribe(self, listener) -> None:
+        """注册事件监听器：listener(event_dict)，每个事件落盘后同步调用。"""
+        self._listeners.append(listener)
 
     # ---------- 底层写入 ----------
 
@@ -75,9 +82,14 @@ class MessageBus:
             fh.write(json.dumps(obj, ensure_ascii=False) + "\n")
 
     def event(self, event_type: str, **detail: Any) -> dict[str, Any]:
-        """记录一条通信/流程事件到 events.jsonl。"""
+        """记录一条通信/流程事件到 events.jsonl，并通知订阅者。"""
         event = {"ts": now_iso(), "event": event_type, "run_id": self.run_id, **detail}
         self._append_jsonl(self.events_path, event)
+        for listener in list(self._listeners):
+            try:
+                listener(event)
+            except Exception:  # noqa: BLE001 进度展示失败不能影响协作主流程
+                pass
         return event
 
     # ---------- 消息收发 ----------

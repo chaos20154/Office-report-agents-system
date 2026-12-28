@@ -292,7 +292,7 @@ class DataProvider:
 
         if self.api and self.api.health():
             try:
-                self._emit("TOOL_CALL", action=f"GET /api/{domain}", target=self.api.base_url)
+                self._emit("TOOL_CALL", domain=domain, action=f"GET /api/{domain}", target=self.api.base_url)
                 payload = self.api.fetch_domain(domain)
                 api_ok = True
                 self._emit("TOOL_RESULT", domain=domain, source="http-api", count=payload.get("count"))
@@ -304,7 +304,7 @@ class DataProvider:
             rows = payload.get("records", [])
             source = "mock-enterprise-api(HTTP)"
         else:
-            self._emit("TOOL_CALL", action=f"read_tabular({local_path.name})", target=str(local_path))
+            self._emit("TOOL_CALL", domain=domain, action=f"read_tabular({local_path.name})", target=str(local_path))
             if not local_path.exists():
                 raise FileNotFoundError(f"数据域 {domain} 既无可用接口，也无本地文件：{local_path}")
             headers, rows = read_tabular(local_path)

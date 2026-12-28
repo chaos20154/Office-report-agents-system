@@ -234,7 +234,8 @@ class CollaborationWorkflow:
         self.bus.complete(msg, result["text"], {
             "model": result["model"], "duration_ms": result["duration_ms"], "run_id": result.get("run_id")})
         self.bus.event("AGENT_END", step=step, agent=receiver, msg_id=msg.msg_id,
-                       model=result["model"], duration_ms=result["duration_ms"])
+                       model=result["model"], duration_ms=result["duration_ms"],
+                       reply_chars=len(result["text"]))
         self.steps.append({"step": step, "msg_id": msg.msg_id, "from": sender, "to": receiver,
                            "type": msg_type, "subject": subject, "model": result["model"],
                            "duration_ms": result["duration_ms"], "reply_chars": len(result["text"])})
@@ -268,14 +269,12 @@ class CollaborationWorkflow:
 
         # 3. DataAgent：工具取数 + 校验 + 统计（工具由编排器执行，结果作为工具返回内联）
         bundles: dict[str, dict[str, Any]] = {}
-        if self.provider and not self.mock:
+        if self.provider:
             self.bus.event("TOOL_CALL", tool="data_client.load_all", domains=self.spec.domains)
             bundles = self.provider.load_all(self.spec.domains)
             self.bus.event("TOOL_RESULT", tool="data_client.load_all",
-                           domains={d: {"rows": b["rows"] and len(b["rows"]), "issues": len(b["issues"])}
+                           domains={d: {"rows": len(b["rows"]), "issues": len(b["issues"])}
                                     for d, b in bundles.items()})
-        elif self.provider:  # mock 模式也走本地文件，验证数据工具
-            bundles = self.provider.load_all(self.spec.domains)
         data_bundle_md = format_bundle_for_prompt(bundles) if bundles else "（无数据工具，使用消息中的数据）"
 
         m3, r3 = self.handoff(

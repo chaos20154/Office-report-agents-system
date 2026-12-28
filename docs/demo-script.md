@@ -65,8 +65,11 @@ python -m orchestrator --scenario tech-q2 --run-id demo-tech
 录屏重点：
 
 1. 开头打印的**需求解析结果**：部门、周期、数据域、输出格式 PDF；
-2. `events.jsonl` 或控制台中依次出现的 `AGENT_START / AGENT_REPLY / TOOL_CALL / TOOL_RESULT`；
+2. 控制台内置的**实时中文进度面板**：每一次 `交接 #编号 谁→谁：主题`、Agent 思考计时、模型/耗时/字数、数据接口调用与校验结果、工具执行、PDF 导出都会即时滚动（无需另开窗口）；
 3. 运行结束打印的审核结论、交接数、PDF 路径。
+
+> 若想同时展示底层事件流，可另开一个 PowerShell 窗口执行
+> `Get-Content "runs\<run-id>\events.jsonl" -Wait -Tail 0`，与面板对照讲解。
 
 **解说词**：
 > 我们只给了一句自然语言需求，系统先解析出“技术部、2026 年第二季度、项目进度+考勤+成果、需要 PDF”。随后 Manager 分派、Planner 出大纲、DataAgent 通过数据接口取数并校验、Planner 定稿、Writer 写完整报告，再经过格式自动修正、机器检查和 Checker 语义审核。

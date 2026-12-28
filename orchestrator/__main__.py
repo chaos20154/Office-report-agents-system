@@ -28,11 +28,20 @@ import time
 import urllib.request
 from pathlib import Path
 
-from .bus import MessageBus, now_iso
-from .data_client import DataProvider
-from .report import write_reports
-from .requirement import parse_requirement
-from .workflow import CollaborationWorkflow
+# Windows 控制台默认 GBK，统一为 UTF-8，避免进度面板中的中文/符号报错
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:  # noqa: BLE001
+            pass
+
+from .bus import MessageBus, now_iso  # noqa: E402
+from .data_client import DataProvider  # noqa: E402
+from .progress import ProgressPrinter  # noqa: E402
+from .report import write_reports  # noqa: E402
+from .requirement import parse_requirement  # noqa: E402
+from .workflow import CollaborationWorkflow  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_ROOT = REPO_ROOT / "tests" / "data"
@@ -116,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     run_dir = Path(args.output_root) / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     bus = MessageBus(run_dir, run_id)
+    bus.subscribe(ProgressPrinter().handle)
     bus.event("REQUIREMENT_PARSED", spec=spec.to_dict())
 
     # 2) 数据接口（真实模式自动启动；mock 模式直接读文件）
@@ -127,18 +137,26 @@ def main(argv: list[str] | None = None) -> int:
             api_base = f"http://127.0.0.1:{args.api_port}"
 
     def tool_callback(event: dict) -> None:
-        bus.event("TOOL_CALLBACK", **event)
+        # data_client 回调自带 "event" 字段（TOOL_CALL/TOOL_RESULT/...），
+        # 转发为总线事件时改名为 tool_event，避免覆盖总线事件类型
+        payload = {k: v for k, v in event.items() if k != "event"}
+        bus.event("TOOL_CALLBACK", tool_event=event.get("event"), **payload)
 
     provider = DataProvider(scenario_dir, api_base=api_base, tool_callback=tool_callback)
 
     # 3) 协作流程
+    # mock 演练产物隔离到 runs/<run-id>/outputs，避免覆盖 outputs/ 下的真实交付物
+    output_root = Path(args.output_dir)
+    if args.mock:
+        output_root = run_dir / "outputs"
+
     workflow = CollaborationWorkflow(
         bus=bus, spec=spec, provider=provider, timeout=args.timeout,
         mock=args.mock, mock_reject_once=args.mock_reject_once,
         model_override=(args.model_override or None),
         fallback_model=(args.fallback_model or None),
         thinking=(args.thinking or None),
-        output_dir=Path(args.output_dir) / spec.scenario_hint,
+        output_dir=output_root / spec.scenario_hint,
     )
 
     try:

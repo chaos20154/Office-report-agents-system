@@ -144,6 +144,7 @@ python -m orchestrator --mock --scenario tech-q2
 ```
 
 - 最终产物：`outputs/tech-q2/`（含 PDF）、`outputs/admin-q1/`；
+- 运行时控制台输出**实时中文进度面板**（交接、Agent 耗时、数据接口/校验、工具与 PDF 导出），底层事件仍完整写入 `events.jsonl`；
 - 归档运行证据：`tests/logs/scenarios/tech-q2/`、`tests/logs/scenarios/admin-q1/`（协作日志、消息台账、审核报告、成稿与 PDF）；
 - 系统开发文档：[`docs/system-development.md`](docs/system-development.md)；部署说明：[`docs/deployment.md`](docs/deployment.md)；演示视频分镜：[`docs/demo-script.md`](docs/demo-script.md)。
 
