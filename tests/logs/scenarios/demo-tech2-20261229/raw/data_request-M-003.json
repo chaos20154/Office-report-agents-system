@@ -1,0 +1,407 @@
+{
+  "runId": "f6a2cc5b-7eb7-454e-9848-741fe2ed23ca",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "数据来源：mock-enterprise-api(HTTP)，projects 5 行 / attendance 5 行 / achievements 4 行\n\n| 数据域 | 记录数 | 关键统计 |\n| --- | --- | --- |\n| 项目进度 | 5 | 已完成 2、进行中 2、未开始 1；平均完成度 58.0 |\n| 人员考勤 | 5 | 出勤合计 104 天、人均 20.8 天；加班 48 小时；请假 6 天；部门均为技术部 |\n| 成果统计 | 4 | 技术成果 1、流程优化 1、文档成果 1、管理改进 1；张三/李四/王五/孙七各 1 项 |\n\n项目按负责人完成度：张三 60.0、李四 100.0、王五 30.0、赵六 0.0、孙七 100.0。\n\n校验问题：projects 第2、4、5行「实际完成日期」为空（3 条 warning）；attendance 与 achievements 未发现异常。实际完成日期缺失使延期情况无法判定，需补充这 3 行的实际完成日期数据。\n\n摘要：已完成 2 项（项目）、进行中 2 项、未开始 1 项；考勤与成果数据校验通过；异常项 3 条（非已完成项目缺实际完成日期）。",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 2339,
+      "agentMeta": {
+        "sessionId": "13b35270-c94f-4e61-a969-6d299413aa88",
+        "sessionFile": "agent:data-agent:demo-tech2-data_request-m-003",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "contextTokens": 1000000,
+        "contextTokensSource": "resolved-v1",
+        "agentHarnessId": "openclaw",
+        "credentialSource": {
+          "kind": "profile"
+        },
+        "usage": {
+          "usageReport": {
+            "state": "available"
+          },
+          "input": 2667,
+          "output": 311,
+          "cacheRead": 13568,
+          "cacheWrite": 0,
+          "total": 16546,
+          "cost": {
+            "total": 0.001254708
+          }
+        },
+        "lastCallUsage": {
+          "input": 2667,
+          "output": 311,
+          "cacheRead": 13568,
+          "cacheWrite": 0,
+          "cacheTelemetry": {
+            "state": "available"
+          },
+          "cost": {
+            "total": 0.001254708
+          },
+          "contextUsage": {
+            "state": "available",
+            "promptTokens": 16235,
+            "totalTokens": 16546
+          },
+          "usageReport": {
+            "state": "available"
+          },
+          "reasoningTokens": 0,
+          "total": 16546
+        },
+        "promptTokens": 16235,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1798512198316,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 20474,
+          "contextTokenBudget": 1000000,
+          "promptBudgetBeforeReserve": 980000,
+          "reserveTokens": 20000,
+          "effectiveReserveTokens": 20000,
+          "remainingPromptBudgetTokens": 959526,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 0,
+          "unwindowedMessageCount": 0,
+          "sessionId": "13b35270-c94f-4e61-a969-6d299413aa88"
+        },
+        "codeModeEngaged": true,
+        "assistantTurns": 1,
+        "bridgeCalls": {
+          "search": 0,
+          "describe": 0,
+          "call": 0
+        },
+        "costUsd": 0.001254708,
+        "terminalReceipt": {
+          "runId": "f6a2cc5b-7eb7-454e-9848-741fe2ed23ca",
+          "sessionId": "13b35270-c94f-4e61-a969-6d299413aa88",
+          "turnId": "f6a2cc5b-7eb7-454e-9848-741fe2ed23ca",
+          "requested": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "effective": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash"
+          },
+          "successfulToolNames": [],
+          "rerouted": false,
+          "terminalDisposition": "visible"
+        }
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1798512197985,
+        "sessionId": "13b35270-c94f-4e61-a969-6d299413aa88",
+        "sessionKey": "agent:data-agent:demo-tech2-data_request-m-003",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "workspaceDir": "C:\\Users\\20154\\.openclaw\\agents\\data-agent\\workspace",
+        "bootstrapMaxChars": 20000,
+        "bootstrapTotalMaxChars": 60000,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "off",
+          "sandboxed": false
+        },
+        "systemPrompt": {
+          "chars": 38844,
+          "hash": "cb1a18833d7efda5f4bed0015f8ad250376c2708889e5722f926c8ea7150e1fc",
+          "projectContextChars": 5022,
+          "nonProjectContextChars": 33822
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\data-agent\\workspace\\AGENTS.md",
+            "missing": false,
+            "rawChars": 375,
+            "injectedChars": 375,
+            "truncated": false
+          },
+          {
+            "name": "SOUL.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\data-agent\\workspace\\SOUL.md",
+            "missing": false,
+            "rawChars": 1526,
+            "injectedChars": 1526,
+            "truncated": false
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\data-agent\\workspace\\IDENTITY.md",
+            "missing": false,
+            "rawChars": 1453,
+            "injectedChars": 1453,
+            "truncated": false
+          },
+          {
+            "name": "USER.md",
+            "path": "C:\\Users\\20154\\.openclaw\\agents\\data-agent\\workspace\\USER.md",
+            "missing": false,
+            "rawChars": 1136,
+            "injectedChars": 1136,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 11395,
+          "hash": "d6ea7ba6cea1d290e4e08245818ad53096abdab308f7b5c501f520fe280d45ca",
+          "entries": [
+            {
+              "name": "automate",
+              "blockChars": 179
+            },
+            {
+              "name": "autopilot",
+              "blockChars": 233
+            },
+            {
+              "name": "browser-automation",
+              "blockChars": 324
+            },
+            {
+              "name": "canvas",
+              "blockChars": 928
+            },
+            {
+              "name": "clawhub",
+              "blockChars": 301
+            },
+            {
+              "name": "control-ui",
+              "blockChars": 341
+            },
+            {
+              "name": "create-hook",
+              "blockChars": 275
+            },
+            {
+              "name": "create-rule",
+              "blockChars": 373
+            },
+            {
+              "name": "create-skill",
+              "blockChars": 237
+            },
+            {
+              "name": "csv-summary",
+              "blockChars": 254
+            },
+            {
+              "name": "diagram-maker",
+              "blockChars": 267
+            },
+            {
+              "name": "healthcheck",
+              "blockChars": 279
+            },
+            {
+              "name": "loop",
+              "blockChars": 223
+            },
+            {
+              "name": "meme-maker",
+              "blockChars": 252
+            },
+            {
+              "name": "new-repo",
+              "blockChars": 395
+            },
+            {
+              "name": "node-connect",
+              "blockChars": 336
+            },
+            {
+              "name": "node-inspect-debugger",
+              "blockChars": 278
+            },
+            {
+              "name": "notion",
+              "blockChars": 273
+            },
+            {
+              "name": "origin",
+              "blockChars": 401
+            },
+            {
+              "name": "python-debugpy",
+              "blockChars": 266
+            },
+            {
+              "name": "review-bugbot",
+              "blockChars": 187
+            },
+            {
+              "name": "review-security",
+              "blockChars": 200
+            },
+            {
+              "name": "sdk",
+              "blockChars": 1025
+            },
+            {
+              "name": "share",
+              "blockChars": 428
+            },
+            {
+              "name": "skill-creator",
+              "blockChars": 285
+            },
+            {
+              "name": "spike",
+              "blockChars": 252
+            },
+            {
+              "name": "split-to-prs",
+              "blockChars": 260
+            },
+            {
+              "name": "statusline",
+              "blockChars": 341
+            },
+            {
+              "name": "update-cli-config",
+              "blockChars": 416
+            },
+            {
+              "name": "update-cursor-settings",
+              "blockChars": 386
+            },
+            {
+              "name": "visualize",
+              "blockChars": 446
+            },
+            {
+              "name": "weather",
+              "blockChars": 290
+            }
+          ]
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 9883,
+          "entries": [
+            {
+              "name": "exec",
+              "summaryChars": 2583,
+              "summaryHash": "2010000d2911a453b7cac2d7709af3f86bb45bcab847fda88c8a416e97f72014",
+              "schemaChars": 882,
+              "schemaHash": "40e8d0944637b9032403444f67ffeebb54e30f396f5ae11e709020e09d6c1bb8",
+              "propertiesCount": 4
+            },
+            {
+              "name": "wait",
+              "summaryChars": 275,
+              "summaryHash": "2db377c550f3038694010055b3232c0482f26cecae07a669ab52b72d3915212b",
+              "schemaChars": 187,
+              "schemaHash": "5e934a73950ea21b1575e4017178c859b51c1091b0d666b7d05308f3dffadb8e",
+              "propertiesCount": 1
+            },
+            {
+              "name": "computer",
+              "summaryChars": 694,
+              "summaryHash": "661715d56b741f0272478ef81dcf50f5387bf1eec5ae1a8f05766c5e70501351",
+              "schemaChars": 5047,
+              "schemaHash": "d33a80472039ae1b6f2451f15e22bf4e99371c8f423b95e761fbc30c1161c03c",
+              "propertiesCount": 54
+            },
+            {
+              "name": "message",
+              "summaryChars": 64,
+              "summaryHash": "c76c94110d6313f5f35415528841472d4003682533cb3a07c48a9001bb63baae",
+              "schemaChars": 2672,
+              "schemaHash": "2cb7ed6a5cfb23b1991b0f9f2dd46b14e1cf9160ebf23e86d6f3eadcf4acdde1",
+              "propertiesCount": 31
+            },
+            {
+              "name": "openclaw",
+              "summaryChars": 456,
+              "summaryHash": "45212b5ccc76e78f8dc05e9a9d90d721c53f16f18ee08a23a5868020bbe24f6d",
+              "schemaChars": 196,
+              "schemaHash": "9956b2b6fde1ca6ca3d035b66217a09c717a6503aa4e59a2ce184dbf67849bd3",
+              "propertiesCount": 2
+            },
+            {
+              "name": "sessions_yield",
+              "summaryChars": 408,
+              "summaryHash": "470a8575514ff51a8f6eec8abb2a40c7f87f58bf706c1198728a0168c73e5e22",
+              "schemaChars": 539,
+              "schemaHash": "a5313700805e438f5ff8096b2d6074432400b6bf8ef9d1e5728a825869930de1",
+              "propertiesCount": 3
+            },
+            {
+              "name": "view_image",
+              "summaryChars": 251,
+              "summaryHash": "e2376193be463d237e7adf38be13783d31bd56422917718b2dd6f3fd6ed216f2",
+              "schemaChars": 360,
+              "schemaHash": "d8118d854eb7c2cb3e6ce3b36dc55f653a1a868c02c411f95ace140807ab81a3",
+              "propertiesCount": 5
+            }
+          ]
+        },
+        "currentTurn": {
+          "promptChars": 3700,
+          "runtimeContextChars": 265,
+          "modelOnlyPromptChars": 0
+        }
+      },
+      "finalPromptText": "你是 OpenClaw 多 Agent 协作系统中的 数据工程师 DataAgent。\r\n\r\n【通信协议】你收到的是一条消息信封。请只输出消息正文（Markdown），不要输出 JSON 信封、不要复述本说明、不要寒暄。\r\n\r\n【收到的消息】\r\n- 消息编号：M-003\r\n- 发件人：规划师 PlannerAgent（planner）\r\n- 消息类型：DATA_REQUEST\r\n- 主题：规划师请求数据统计与校验\r\n- 关联编号：demo-tech2\r\n- 回复自：M-002\r\n\r\n【消息正文】\r\n# 技术部 2026 年第二季度工作汇报——大纲\r\n\r\n## 一、工作概述\r\n### 1.1 报告范围与数据域说明\r\n- 覆盖项目进度、人员考勤、成果统计三个数据域\r\n- 现有消息正文未提供任何数据文件内容或数值，各项指标均无法判定\r\n\r\n## 二、项目进度\r\n### 2.1 重点项目推进情况\r\n- 项目名称清单\r\n- 计划节点与实际完成节点\r\n- 完成率\r\n\r\n### 2.2 进度偏差与风险\r\n- 现有数据无法判定，需补充项目名称、计划与完成节点、完成率数据\r\n\r\n## 三、人员考勤\r\n### 3.1 出勤总体情况\r\n- 应出勤天数与实出勤天数\r\n\r\n### 3.2 请假与加班\r\n- 请假记录、加班记录\r\n\r\n- 现有数据无法判定，需补充应出勤与实出勤天数、请假及加班记录数据\r\n\r\n## 四、成果统计\r\n### 4.1 成果清单与数量\r\n- 成果项目、数量\r\n\r\n### 4.2 验收与采纳情况\r\n- 验收或采纳情况\r\n\r\n- 现有数据无法判定，需补充成果项目、数量、验收或采纳情况数据\r\n\r\n## 五、存在问题与下一步计划\r\n### 5.1 存在问题\r\n- 基于上述三个数据域的缺口归纳；现有数据无法判定\r\n\r\n### 5.2 下一步计划\r\n- 明确数据域的补充与整改方向；现有数据无法判定\r\n\r\n## 【数据需求清单】（供 DataAgent 准备）\r\n- **项目进度**：项目名称、计划与完成节点、完成率\r\n- **人员考勤**：应出勤天数、实出勤天数、请假记录、加班记录\r\n- **成果统计**：成果项目、数量、验收或采纳情况\r\n\r\n> 说明：以上各项指标现有数据无法判定，需补充对应原始数据，不得估算。\r\n\r\n【数据工具返回（HTTP 接口/本地文件 + 校验 + 统计）】\r\n### 数据域：projects（来源：mock-enterprise-api(HTTP)，5 行）\r\n统计指标：\r\n```json\r\n{\r\n  \"domain\": \"projects\",\r\n  \"row_count\": 5,\r\n  \"columns\": [\r\n    \"项目名称\",\r\n    \"负责人\",\r\n    \"状态\",\r\n    \"完成度\",\r\n    \"计划完成日期\",\r\n    \"实际完成日期\"\r\n  ],\r\n  \"status_distribution\": {\r\n    \"进行中\": 2,\r\n    \"已完成\": 2,\r\n    \"未开始\": 1\r\n  },\r\n  \"completed\": 2,\r\n  \"in_progress\": 2,\r\n  \"not_started\": 1,\r\n  \"completion_avg\": 58.0,\r\n  \"completion_by_owner\": {\r\n    \"孙七\": 100.0,\r\n    \"张三\": 60.0,\r\n    \"李四\": 100.0,\r\n    \"王五\": 30.0,\r\n    \"赵六\": 0.0\r\n  }\r\n}\r\n```\r\n原始记录：\r\n| 项目名称 | 负责人 | 状态 | 完成度 | 计划完成日期 | 实际完成日期 |\r\n| --- | --- | --- | --- | --- | --- |\r\n| OpenClaw多Agent实验 | 张三 | 进行中 | 60 | 2026-06-30 |  |\r\n| 课程PPT制作 | 李四 | 已完成 | 100 | 2026-05-20 | 2026-05-18 |\r\n| 文献综述 | 王五 | 进行中 | 30 | 2026-07-15 |  |\r\n| 期末论文 | 赵六 | 未开始 | 0 | 2026-07-10 |  |\r\n| 实验室值班 | 孙七 | 已完成 | 100 | 2026-06-01 | 2026-06-01 |\r\n数据校验问题：\r\n- [warning] 第2行 实际完成日期：字段 [实际完成日期] 为空\r\n- [warning] 第4行 实际完成日期：字段 [实际完成日期] 为空\r\n- [warning] 第5行 实际完成日期：字段 [实际完成日期] 为空\r\n\r\n### 数据域：attendance（来源：mock-enterprise-api(HTTP)，5 行）\r\n统计指标：\r\n```json\r\n{\r\n  \"domain\": \"attendance\",\r\n  \"row_count\": 5,\r\n  \"columns\": [\r\n    \"姓名\",\r\n    \"部门\",\r\n    \"出勤天数\",\r\n    \"加班时长\",\r\n    \"请假天数\"\r\n  ],\r\n  \"attendance_days_total\": 104.0,\r\n  \"attendance_days_avg\": 20.8,\r\n  \"overtime_hours_total\": 48.0,\r\n  \"leave_days_total\": 6.0,\r\n  \"by_department\": {\r\n    \"技术部\": 5\r\n  }\r\n}\r\n```\r\n原始记录：\r\n| 姓名 | 部门 | 出勤天数 | 加班时长 | 请假天数 |\r\n| --- | --- | --- | --- | --- |\r\n| 张三 | 技术部 | 21 | 18 | 1 |\r\n| 李四 | 技术部 | 22 | 6 | 0 |\r\n| 王五 | 技术部 | 20 | 12 | 2 |\r\n| 赵六 | 技术部 | 19 | 4 | 3 |\r\n| 孙七 | 技术部 | 22 | 8 | 0 |\r\n数据校验：未发现异常。\r\n\r\n### 数据域：achievements（来源：mock-enterprise-api(HTTP)，4 行）\r\n统计指标：\r\n```json\r\n{\r\n  \"domain\": \"achievements\",\r\n  \"row_count\": 4,\r\n  \"columns\": [\r\n    \"成果名称\",\r\n    \"负责人\",\r\n    \"成果类型\",\r\n    \"完成日期\",\r\n    \"成果说明\"\r\n  ],\r\n  \"type_distribution\": {\r\n    \"技术成果\": 1,\r\n    \"流程优化\": 1,\r\n    \"文档成果\": 1,\r\n    \"管理改进\": 1\r\n  },\r\n  \"by_owner\": {\r\n    \"张三\": 1,\r\n    \"李四\": 1,\r\n    \"王五\": 1,\r\n    \"孙七\": 1\r\n  },\r\n  \"total\": 4\r\n}\r\n```\r\n原始记录：\r\n| 成果名称 | 负责人 | 成果类型 | 完成日期 | 成果说明 |\r\n| --- | --- | --- | --- | --- |\r\n| 多Agent协作框架原型 | 张三 | 技术成果 | 2026-06-15 | 完成5个Agent的消息总线与协作流程联调 |\r\n| 季度汇报自动化模板 | 李四 | 流程优化 | 2026-05-18 | 形成可复用的Markdown汇报模板与PDF导出流程 |\r\n| 文献综述初稿 | 王五 | 文档成果 | 2026-06-20 | 完成12篇核心文献梳理，初稿约8000字 |\r\n| 实验室值班规范化 | 孙七 | 管理改进 | 2026-06-01 | 制定值班检查清单并完成全季度值班 |\r\n数据校验：未发现异常。\r\n\r\n\r\n【本步任务】\r\n基于工具返回的真实记录，整理为结构化统计（Markdown 表格+摘要），并报告数据校验发现的问题；只使用工具结果中的数字，不得编造。\r\n\r\n【输出与工具约束（必须遵守）】\r\n1. 如正文数据不足以完成统计，允许且仅允许使用 read 工具读取指定数据文件一次；禁止 exec、禁止 sessions_* 会话工具、禁止读取其他文件。\r\n2. 只输出最终 Markdown 正文；不要输出 JSON、不要复述指令、不要写“收到/好的”之类开场白。\r\n3. 篇幅：不超过 500 字，只给统计结论、校验结果与必要表格。宁可简短切题，也不要扩写成冗长报告。\r\n4. 所有数字只能使用消息正文中出现的，不得估算、补全或编造；数据不支持的指标明确写“现有数据无法判定，需补充××数据”，严禁“待补充/TODO/XXX/略”等占位符。",
+      "finalAssistantVisibleText": "数据来源：mock-enterprise-api(HTTP)，projects 5 行 / attendance 5 行 / achievements 4 行\n\n| 数据域 | 记录数 | 关键统计 |\n| --- | --- | --- |\n| 项目进度 | 5 | 已完成 2、进行中 2、未开始 1；平均完成度 58.0 |\n| 人员考勤 | 5 | 出勤合计 104 天、人均 20.8 天；加班 48 小时；请假 6 天；部门均为技术部 |\n| 成果统计 | 4 | 技术成果 1、流程优化 1、文档成果 1、管理改进 1；张三/李四/王五/孙七各 1 项 |\n\n项目按负责人完成度：张三 60.0、李四 100.0、王五 30.0、赵六 0.0、孙七 100.0。\n\n校验问题：projects 第2、4、5行「实际完成日期」为空（3 条 warning）；attendance 与 achievements 未发现异常。实际完成日期缺失使延期情况无法判定，需补充这 3 行的实际完成日期数据。\n\n摘要：已完成 2 项（项目）、进行中 2 项、未开始 1 项；考勤与成果数据校验通过；异常项 3 条（非已完成项目缺实际完成日期）。",
+      "finalAssistantRawText": "数据来源：mock-enterprise-api(HTTP)，projects 5 行 / attendance 5 行 / achievements 4 行\n\n| 数据域 | 记录数 | 关键统计 |\n| --- | --- | --- |\n| 项目进度 | 5 | 已完成 2、进行中 2、未开始 1；平均完成度 58.0 |\n| 人员考勤 | 5 | 出勤合计 104 天、人均 20.8 天；加班 48 小时；请假 6 天；部门均为技术部 |\n| 成果统计 | 4 | 技术成果 1、流程优化 1、文档成果 1、管理改进 1；张三/李四/王五/孙七各 1 项 |\n\n项目按负责人完成度：张三 60.0、李四 100.0、王五 30.0、赵六 0.0、孙七 100.0。\n\n校验问题：projects 第2、4、5行「实际完成日期」为空（3 条 warning）；attendance 与 achievements 未发现异常。实际完成日期缺失使延期情况无法判定，需补充这 3 行的实际完成日期数据。\n\n摘要：已完成 2 项（项目）、进行中 2 项、未开始 1 项；考勤与成果数据校验通过；异常项 3 条（非已完成项目缺实际完成日期）。",
+      "replayInvalid": false,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "executionTrace": {
+        "winnerProvider": "deepseek",
+        "winnerModel": "deepseek-flash",
+        "attempts": [
+          {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "authMode": "auth-profile",
+        "thinking": "off"
+      },
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      },
+      "finalAssistantMessageRawText": "数据来源：mock-enterprise-api(HTTP)，projects 5 行 / attendance 5 行 / achievements 4 行\n\n| 数据域 | 记录数 | 关键统计 |\n| --- | --- | --- |\n| 项目进度 | 5 | 已完成 2、进行中 2、未开始 1；平均完成度 58.0 |\n| 人员考勤 | 5 | 出勤合计 104 天、人均 20.8 天；加班 48 小时；请假 6 天；部门均为技术部 |\n| 成果统计 | 4 | 技术成果 1、流程优化 1、文档成果 1、管理改进 1；张三/李四/王五/孙七各 1 项 |\n\n项目按负责人完成度：张三 60.0、李四 100.0、王五 30.0、赵六 0.0、孙七 100.0。\n\n校验问题：projects 第2、4、5行「实际完成日期」为空（3 条 warning）；attendance 与 achievements 未发现异常。实际完成日期缺失使延期情况无法判定，需补充这 3 行的实际完成日期数据。\n\n摘要：已完成 2 项（项目）、进行中 2 项、未开始 1 项；考勤与成果数据校验通过；异常项 3 条（非已完成项目缺实际完成日期）。",
+      "terminalReply": {
+        "disposition": "visible",
+        "text": "数据来源：mock-enterprise-api(HTTP)，projects 5 行 / attendance 5 行 / achievements 4 行\n\n| 数据域 | 记录数 | 关键统计 |\n| --- | --- | --- |\n| 项目进度 | 5 | 已完成 2、进行中 2、未开始 1；平均完成度 58.0 |\n| 人员考勤 | 5 | 出勤合计 104 天、人均 20.8 天；加班 48 小时；请假 6 天；部门均为技术部 |\n| 成果统计 | 4 | 技术成果 1、流程优化 1、文档成果 1、管理改进 1；张三/李四/王五/孙七各 1 项 |\n\n项目按负责人完成度：张三 60.0、李四 100.0、王五 30.0、赵六 0.0、孙七 100.0。\n\n校验问题：projects 第2、4、5行「实际完成日期」为空（3 条 warning）；attendance 与 achievements 未发现异常。实际完成日期缺失使延期情况无法判定，需补充这 3 行的实际完成日期数据。\n\n摘要：已完成 2 项（项目）、进行中 2 项、未开始 1 项；考勤与成果数据校验通过；异常项 3 条（非已完成项目缺实际完成日期）。"
+      }
+    },
+    "sourceReplyDeliveryState": "missing"
+  }
+}

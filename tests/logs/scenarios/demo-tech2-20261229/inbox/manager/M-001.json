@@ -1,0 +1,14 @@
+{
+  "msg_id": "M-001",
+  "run_id": "demo-tech2",
+  "timestamp": "2026-12-29T10:42:58+08:00",
+  "sender": "user",
+  "receiver": "manager",
+  "msg_type": "USER_TASK",
+  "subject": "用户下达办公汇报任务",
+  "correlation_id": "demo-tech2",
+  "payload": "生成2026年第二季度技术部工作汇报，包含项目进度、人员考勤、成果统计，格式为Markdown，导出为PDF\n\n## 结构化需求规格（由需求解析器生成）\n\n- 原始需求：生成2026年第二季度技术部工作汇报，包含项目进度、人员考勤、成果统计，格式为Markdown，导出为PDF\n- 部门：技术部\n- 汇报周期：2026年第二季度\n- 数据域：项目进度, 人员考勤, 成果统计\n- 输出格式：PDF\n- 重点关注：无\n- 建议数据场景：tech-q2",
+  "in_reply_to": null,
+  "artifacts": [],
+  "status": "sent"
+}

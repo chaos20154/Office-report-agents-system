@@ -1,0 +1,14 @@
+{
+  "msg_id": "M-002",
+  "run_id": "demo-admin2",
+  "timestamp": "2026-12-29T10:47:37+08:00",
+  "sender": "manager",
+  "receiver": "planner",
+  "msg_type": "TASK_ASSIGN",
+  "subject": "经理分派：按数据域出大纲",
+  "correlation_id": "demo-admin2",
+  "payload": "**任务复述**：编写一份 2026 年第一季度行政部工作汇报，重点突出行政服务满意度，输出 Markdown 格式；数据域为行政服务满意度，建议数据场景 admin-q1。\n\n**分派计划**\n\n| 顺序 | Agent | 负责产出 | 数据域与说明 |\n|---|---|---|---|\n| 1 | planner | 大纲：章节结构、每节要点、需取数的数据项清单 | 行政服务满意度（围绕该重点设计章节与数据项要求） |\n| 2 | data-agent | 数据表：按大纲逐项整理 admin-q1 场景数据 | 行政服务满意度；仅使用数据文件中实际存在的数值 |\n| 3 | writer | 完整 Markdown 汇报正文 | 行政服务满意度为突出重点；数值全部取自 data-agent 表格 |\n| 4 | checker | 审核结论：通过或需修改及具体意见 | 核查数据一致性、格式与重点呈现；不通过则退回 writer，最多两轮 |\n\n**执行约束**：大纲与数据项以现有数据能支撑的内容为准；数据中没有的指标，由 planner 与 data-agent 明确标注“现有数据无法判定，需补充××数据”，不估算、不编造。各步骤依次接力，每步收到上一步结果后再继续。\n\n本步分派计划已生成，接下来向 planner 发送大纲指令。",
+  "in_reply_to": "M-001",
+  "artifacts": [],
+  "status": "sent"
+}

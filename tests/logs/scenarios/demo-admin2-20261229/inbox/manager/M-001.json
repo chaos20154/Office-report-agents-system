@@ -1,0 +1,14 @@
+{
+  "msg_id": "M-001",
+  "run_id": "demo-admin2",
+  "timestamp": "2026-12-29T10:47:31+08:00",
+  "sender": "user",
+  "receiver": "manager",
+  "msg_type": "USER_TASK",
+  "subject": "用户下达办公汇报任务",
+  "correlation_id": "demo-admin2",
+  "payload": "生成2026年第一季度行政部工作汇报，重点突出行政服务满意度，格式为Markdown\n\n## 结构化需求规格（由需求解析器生成）\n\n- 原始需求：生成2026年第一季度行政部工作汇报，重点突出行政服务满意度，格式为Markdown\n- 部门：行政部\n- 汇报周期：2026年第一季度\n- 数据域：行政服务满意度\n- 输出格式：MARKDOWN\n- 重点关注：行政服务满意度\n- 建议数据场景：admin-q1",
+  "in_reply_to": null,
+  "artifacts": [],
+  "status": "sent"
+}

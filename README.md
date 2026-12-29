@@ -160,6 +160,22 @@ python -m orchestrator --mock --scenario tech-q2
 | 两个测试场景 | `tests/data/tech-q2/`、`tests/data/admin-q1/` 与 `tests/logs/scenarios/` |
 | 演示视频 / 系统开发文档 | `docs/demo-script.md`（录屏分镜）、`docs/system-development.md` |
 
+### 5.6 部署、架构分析与最终报告（实验五）
+
+```powershell
+# 稳定性浸泡测试（离线 mock，30 轮；也可 --minutes 30 跑满半小时）
+python scripts/stability-test.py --iterations 30
+
+# 把 docs/ 下的 Markdown 批量转换为 Word（输出到 docs/docx/）
+python tools/md_to_docx.py
+```
+
+- 系统部署文档（含性能调优、30 分钟在线浸泡步骤、备份迁移）：[`docs/deployment.md`](docs/deployment.md) / `docs/docx/系统部署文档.docx`；
+- 体系结构图：[`docs/architecture-diagram.svg`](docs/architecture-diagram.svg)（矢量）、[`architecture-diagram.png`](docs/architecture-diagram.png)（2x 高清）、[`architecture-diagram.md`](docs/architecture-diagram.md)（Mermaid 可编辑源）；
+- 架构分析报告（约 4000 字，含与 JADE 等传统 MAS 的对比）：[`docs/architecture-analysis-report.md`](docs/architecture-analysis-report.md) / `docs/docx/架构分析报告.docx`；
+- 最终实验报告（汇总模块 1–5）：[`docs/final-experiment-report.md`](docs/final-experiment-report.md) / `docs/docx/最终实验报告.docx`；
+- 稳定性实测：30 轮浸泡 100% 通过（平均 1.77s/轮），报告见 `tests/logs/stability/`。
+
 ## 6. 测试结论
 
 见 [`tests/test-cases.md`](tests/test-cases.md) 与 `tests/logs/` 下的真实运行日志。

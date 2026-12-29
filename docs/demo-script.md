@@ -15,7 +15,7 @@
 
 ---
 
-## 1. 环境与系统架构（1 分钟）
+## 1. 环境与系统架构
 
 **操作**：
 
@@ -28,7 +28,7 @@
 
 ---
 
-## 2. 数据层与本地接口（1.5 分钟）
+## 2. 数据层与本地接口
 
 **操作**：
 
@@ -54,12 +54,12 @@ python tools/mock_enterprise_api.py --data-dir tests/data/tech-q2 --port 8765
 
 ---
 
-## 3. 场景一：技术部 2026 Q2（2 分钟）
+## 3. 场景一：技术部 2026 Q2
 
 **操作**（新窗口，接口可由编排器自动拉起，无需手动启动）：
 
 ```powershell
-python -m orchestrator --scenario tech-q2 --run-id demo-tech
+python -m orchestrator --scenario tech-q2 --run-id demo-tech2
 ```
 
 录屏重点：
@@ -83,12 +83,12 @@ python -m orchestrator --scenario tech-q2 --run-id demo-tech
 
 ---
 
-## 4. 场景二：行政部 2026 Q1 满意度（1.5 分钟）
+## 4. 场景二：行政部 2026 Q1 满意度
 
 **操作**：
 
 ```powershell
-python -m orchestrator --scenario admin-q1 --run-id demo-admin
+python -m orchestrator --scenario admin-q1 --run-id demo-admin2
 ```
 
 **产物展示**：

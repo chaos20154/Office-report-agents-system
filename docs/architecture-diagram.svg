@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880" font-family="Microsoft YaHei, PingFang SC, Source Han Sans SC, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="880" fill="#ffffff"/>
+  <text x="640" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">基于 OpenClaw 的多 AI Agent 智能办公协作系统 —— 体系结构图</text>
+
+  <!-- ============ 接入层 ============ -->
+  <rect x="24" y="48" width="1232" height="86" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="70" font-size="13" font-weight="bold" fill="#1d4ed8">① 接入层</text>
+  <rect x="120" y="78" width="380" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="310" y="105" text-anchor="middle" font-size="14" fill="#1e3a8a">用户浏览器 WebUI（Dashboard :18789，单 Agent 对话）</text>
+  <rect x="780" y="78" width="380" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="970" y="105" text-anchor="middle" font-size="14" fill="#1e3a8a">命令行 / 一键脚本：python -m orchestrator</text>
+
+  <!-- ============ 编排层 ============ -->
+  <rect x="24" y="150" width="1232" height="118" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="172" font-size="13" font-weight="bold" fill="#6d28d9">② 编排层（Python 标准库，确定性工作流；底层逐跳调用 openclaw agent CLI）</text>
+  <rect x="48" y="184" width="272" height="66" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="184" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">requirement.py</text>
+  <text x="184" y="232" text-anchor="middle" font-size="12" fill="#6b21a8">自然语言需求解析 → RequirementSpec</text>
+  <rect x="336" y="184" width="272" height="66" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="472" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">workflow.py</text>
+  <text x="472" y="232" text-anchor="middle" font-size="12" fill="#6b21a8">7 步状态机 · 修订循环 · 重试/降级</text>
+  <rect x="624" y="184" width="272" height="66" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="760" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">bus.py 消息总线</text>
+  <text x="760" y="232" text-anchor="middle" font-size="12" fill="#6b21a8">messages/events.jsonl · inbox/outbox</text>
+  <rect x="912" y="184" width="272" height="66" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="1048" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">openclaw_runner.py</text>
+  <text x="1048" y="232" text-anchor="middle" font-size="12" fill="#6b21a8">CLI 封装 · 瞬时重试 · 备用模型</text>
+
+  <!-- ============ OpenClaw 运行时 ============ -->
+  <rect x="24" y="284" width="1232" height="196" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="306" font-size="13" font-weight="bold" fill="#047857">③ OpenClaw 运行时（Node v26 · Gateway 127.0.0.1:18789 · Windows 计划任务开机自启）</text>
+  <rect x="48" y="316" width="1184" height="40" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="640" y="341" text-anchor="middle" font-size="14" font-weight="bold" fill="#064e3b">OpenClaw Gateway：统一入口 · Token 认证 · 会话管理 · 自动加载 openclaw.json 中 agents.entries</text>
+
+  <!-- 5 agents -->
+  <g font-size="13">
+    <rect x="48" y="372" width="220" height="92" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="158" y="396" text-anchor="middle" font-weight="bold" fill="#065f46">manager 项目经理</text>
+    <text x="158" y="418" text-anchor="middle" font-size="11.5" fill="#065f46">需求确认 · 动态调度</text>
+    <text x="158" y="436" text-anchor="middle" font-size="11.5" fill="#065f46">异常兜底 · 汇总交付</text>
+    <text x="158" y="455" text-anchor="middle" font-size="10.5" fill="#64748b">AGENTS.md + skills/</text>
+
+    <rect x="288" y="372" width="220" height="92" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="398" y="396" text-anchor="middle" font-weight="bold" fill="#065f46">planner 规划师</text>
+    <text x="398" y="418" text-anchor="middle" font-size="11.5" fill="#065f46">按数据域设计大纲</text>
+    <text x="398" y="436" text-anchor="middle" font-size="11.5" fill="#065f46">数据回传后定稿</text>
+    <text x="398" y="455" text-anchor="middle" font-size="10.5" fill="#64748b">AGENTS.md + skills/</text>
+
+    <rect x="528" y="372" width="220" height="92" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="638" y="396" text-anchor="middle" font-weight="bold" fill="#065f46">data-agent 数据工程师</text>
+    <text x="638" y="418" text-anchor="middle" font-size="11.5" fill="#065f46">多格式读取 · 校验</text>
+    <text x="638" y="436" text-anchor="middle" font-size="11.5" fill="#065f46">统计指标 · 接口取数</text>
+    <text x="638" y="455" text-anchor="middle" font-size="10.5" fill="#64748b">AGENTS.md + skills/</text>
+
+    <rect x="768" y="372" width="220" height="92" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="878" y="396" text-anchor="middle" font-weight="bold" fill="#065f46">writer 撰稿人</text>
+    <text x="878" y="418" text-anchor="middle" font-size="11.5" fill="#065f46">完整 Markdown 报告</text>
+    <text x="878" y="436" text-anchor="middle" font-size="11.5" fill="#065f46">按审核意见修订</text>
+    <text x="878" y="455" text-anchor="middle" font-size="10.5" fill="#64748b">md-to-pdf 技能</text>
+
+    <rect x="1008" y="372" width="220" height="92" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <text x="1118" y="396" text-anchor="middle" font-weight="bold" fill="#065f46">checker 审核员</text>
+    <text x="1118" y="418" text-anchor="middle" font-size="11.5" fill="#065f46">完整性/数据/格式审核</text>
+    <text x="1118" y="436" text-anchor="middle" font-size="11.5" fill="#065f46">自动修正闭环 · 审核报告</text>
+    <text x="1118" y="455" text-anchor="middle" font-size="10.5" fill="#64748b">md-lint / md_fix 技能</text>
+  </g>
+
+  <!-- ============ 模型层 ============ -->
+  <rect x="24" y="496" width="1232" height="78" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="518" font-size="13" font-weight="bold" fill="#b91c1c">④ 大模型层（在线 API，经 Gateway 转发；密钥仅存本机 openclaw.json，不入仓库）</text>
+  <rect x="420" y="528" width="440" height="38" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="640" y="552" text-anchor="middle" font-size="13.5" fill="#7f1d1d">DeepSeek：deepseek-flash（主用，快/省） · deepseek-v4-pro（备用/复杂审核）</text>
+
+  <!-- ============ 工具与数据层 ============ -->
+  <rect x="24" y="590" width="1232" height="158" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="612" font-size="13" font-weight="bold" fill="#b45309">⑤ 工具、数据与产物层（由编排器“工具运行时”执行，结果内联进 Agent 消息）</text>
+
+  <rect x="48" y="624" width="372" height="108" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="234" y="648" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#78350f">Skills 技能脚本</text>
+  <text x="64" y="672" font-size="12" fill="#78350f">• csv-summary.py：CSV 统计汇总</text>
+  <text x="64" y="692" font-size="12" fill="#78350f">• md_export.py：Markdown→HTML→A4 PDF</text>
+  <text x="64" y="712" font-size="12" fill="#78350f">• md_lint.py 检查 / md_fix.py 自动修正</text>
+
+  <rect x="444" y="624" width="372" height="108" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="630" y="648" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#78350f">数据层与本地企业接口</text>
+  <text x="460" y="672" font-size="12" fill="#78350f">• data_client.py：CSV/TXT/DOCX 读取、校验、统计</text>
+  <text x="460" y="692" font-size="12" fill="#78350f">• mock_enterprise_api.py：HTTP :8765（/api/&lt;domain&gt;）</text>
+  <text x="460" y="712" font-size="12" fill="#78350f">• tests/data/tech-q2、admin-q1 等场景数据</text>
+
+  <rect x="840" y="624" width="392" height="108" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1036" y="648" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#78350f">产物与审计台账</text>
+  <text x="856" y="672" font-size="12" fill="#78350f">• outputs/&lt;场景&gt;/*.md、*.pdf 最终报告</text>
+  <text x="856" y="692" font-size="12" fill="#78350f">• runs/&lt;run-id&gt;/：messages、events.jsonl、inbox/outbox</text>
+  <text x="856" y="712" font-size="12" fill="#78350f">• checker-audit-report.md 详细审核报告</text>
+
+  <!-- ============ 箭头 ============ -->
+  <!-- WebUI -> Gateway 左侧绕行 -->
+  <path d="M310,122 V140 H40 V336 H48" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrowBlue)"/>
+  <text x="52" y="136" font-size="11.5" fill="#2563eb">单 Agent 对话</text>
+
+  <!-- CLI -> workflow -->
+  <path d="M970,122 V140 H472 V184" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <text x="600" y="136" font-size="11.5" fill="#2563eb">启动协作流程</text>
+
+  <!-- runner -> Gateway -->
+  <line x1="1048" y1="250" x2="1048" y2="314" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1058" y="286" font-size="11" fill="#475569">openclaw agent CLI（每步一次调用）</text>
+
+  <!-- Gateway -> agents -->
+  <g stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGreen)">
+    <line x1="158" y1="356" x2="158" y2="370"/>
+    <line x1="398" y1="356" x2="398" y2="370"/>
+    <line x1="638" y1="356" x2="638" y2="370"/>
+    <line x1="878" y1="356" x2="878" y2="370"/>
+    <line x1="1118" y1="356" x2="1118" y2="370"/>
+  </g>
+
+  <!-- Gateway/Agents -> model -->
+  <line x1="640" y1="480" x2="640" y2="526" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="652" y="508" font-size="11.5" fill="#b91c1c">模型推理请求（Gateway 转发，HTTPS）</text>
+
+  <!-- 编排器 -> 工具层 左侧绕行（橙色虚线） -->
+  <path d="M48,217 H16 V678 H46" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#arrowOrange)"/>
+  <text x="12" y="450" font-size="11.5" fill="#b45309" transform="rotate(-90 12 450)" text-anchor="middle">工具运行时调用：md_fix / md_lint / md_export / data_client</text>
+
+  <!-- 数据层 -> 产物层 内部关系提示 -->
+  <path d="M816,678 H838" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrowOrange)"/>
+
+  <!-- ============ 图例与说明 ============ -->
+  <rect x="24" y="766" width="1232" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="790" font-size="13" font-weight="bold" fill="#334155">图例与关键设计说明</text>
+  <line x1="44" y1="810" x2="84" y2="810" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="92" y="814" font-size="12" fill="#334155">同步调用 / 数据流</text>
+  <line x1="240" y1="810" x2="280" y2="810" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowBlue)"/>
+  <text x="288" y="814" font-size="12" fill="#334155">用户入口</text>
+  <line x1="380" y1="810" x2="420" y2="810" stroke="#d97706" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#arrowOrange)"/>
+  <text x="428" y="814" font-size="12" fill="#334155">编排器对工具/数据层的调用</text>
+  <text x="40" y="838" font-size="12" fill="#475569">1. 每个 Agent = AGENTS.md 岗位说明书（行为层）+ openclaw.json 注册（配置层）+ skills 脚本（能力层）。</text>
+  <text x="40" y="856" font-size="12" fill="#475569">2. Agent 之间不共享内存：上下文通过消息信封显式传递；工具结果由编排器内联进提示词，Agent 不直接读文件系统，避免工具滥用与超时。</text>
+</svg>

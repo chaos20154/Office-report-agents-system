@@ -1,0 +1,14 @@
+{
+  "msg_id": "M-003",
+  "run_id": "demo-admin2",
+  "timestamp": "2026-12-29T10:47:41+08:00",
+  "sender": "planner",
+  "receiver": "data-agent",
+  "msg_type": "DATA_REQUEST",
+  "subject": "规划师请求数据统计与校验",
+  "correlation_id": "demo-admin2",
+  "payload": "# 2026年第一季度行政部工作汇报\n\n## 一、工作概述\n### 1.1 本季度行政服务工作总体开展情况\n### 1.2 行政服务工作目标与范围\n\n## 二、重点工作成果（行政服务满意度，admin-q1）\n### 2.1 行政服务满意度整体评价\n### 2.2 行政服务满意度分项评价情况\n### 2.3 行政服务满意度环比/同比变化情况\n\n## 三、项目进度\n### 3.1 行政服务相关工作开展进度\n\n## 四、存在问题\n### 4.1 行政服务满意度短板分析\n\n## 五、下一步计划\n### 5.1 提升行政服务满意度的工作安排\n\n## 六、数据需求清单\nDataAgent 需按 admin-q1 场景提供：\n1. 行政服务满意度整体评价：如总体满意度评分及评价人数\n2. 行政服务满意度分项数据：各服务项目（如环境、维修、餐饮、采购等）满意度评分及人次\n3. 满意度评价样本量与回收率\n4. 满意度环比/同比变化数据（如无历史数据：现有数据无法判定，需补充上期满意度数据）\n5. 满意度对应的投诉/建议数量及处理情况（如无：现有数据无法判定，需补充行政投诉与服务反馈数据）\n6. 以上指标均按数据文件实际存在数值提供，不得估算或编造\n\n【数据工具返回（HTTP 接口/本地文件 + 校验 + 统计）】\n### 数据域：satisfaction（来源：mock-enterprise-api(HTTP)，6 行）\n统计指标：\n```json\n{\n  \"domain\": \"satisfaction\",\n  \"row_count\": 6,\n  \"columns\": [\n    \"服务项目\",\n    \"满意度评分\",\n    \"评价数\",\n    \"投诉数\"\n  ],\n  \"score_avg\": 4.38,\n  \"evaluation_total\": 1382,\n  \"complaint_total\": 35,\n  \"ranked_services\": [\n    {\n      \"service\": \"门禁与安保\",\n      \"score\": 4.7,\n      \"evaluations\": \"251\",\n      \"complaints\": \"2\"\n    },\n    {\n      \"service\": \"办公保洁\",\n      \"score\": 4.6,\n      \"evaluations\": \"289\",\n      \"complaints\": \"3\"\n    },\n    {\n      \"service\": \"会议保障\",\n      \"score\": 4.5,\n      \"evaluations\": \"142\",\n      \"complaints\": \"2\"\n    },\n    {\n      \"service\": \"IT运维支持\",\n      \"score\": 4.3,\n      \"evaluations\": \"198\",\n      \"complaints\": \"7\"\n    },\n    {\n      \"service\": \"食堂餐饮\",\n      \"score\": 4.2,\n      \"evaluations\": \"326\",\n      \"complaints\": \"12\"\n    },\n    {\n      \"service\": \"办公用品申领\",\n      \"score\": 4.0,\n      \"evaluations\": \"176\",\n      \"complaints\": \"9\"\n    }\n  ]\n}\n```\n原始记录：\n| 服务项目 | 满意度评分 | 评价数 | 投诉数 |\n| --- | --- | --- | --- |\n| 食堂餐饮 | 4.2 | 326 | 12 |\n| 办公保洁 | 4.6 | 289 | 3 |\n| 门禁与安保 | 4.7 | 251 | 2 |\n| IT运维支持 | 4.3 | 198 | 7 |\n| 办公用品申领 | 4.0 | 176 | 9 |\n| 会议保障 | 4.5 | 142 | 2 |\n数据校验：未发现异常。\n",
+  "in_reply_to": "M-002",
+  "artifacts": [],
+  "status": "sent"
+}
